@@ -86,7 +86,6 @@ export default function AdminSidebar({
 
         try {
             await authClient.signOut();
-
             router.replace("/login");
             router.refresh();
         } finally {
@@ -103,7 +102,7 @@ export default function AdminSidebar({
             <Link
                 href="/admin"
                 onClick={closeMenu}
-                className="mb-9 flex items-center gap-3"
+                className="mb-7 flex shrink-0 items-center gap-3"
             >
                 <Image
                     src="/favicon.jpeg"
@@ -123,7 +122,7 @@ export default function AdminSidebar({
                 </div>
             </Link>
 
-            <nav className="flex-1 space-y-7">
+            <nav className="admin-sidebar-scroll min-h-0 flex-1 space-y-7 overflow-y-auto overscroll-contain pr-2">
                 {links.map((group) => (
                     <div key={group.title}>
                         <p className="mb-3 px-3 text-[10px] font-bold tracking-[0.14em] text-text-muted">
@@ -144,24 +143,30 @@ export default function AdminSidebar({
                                         aria-current={
                                             active ? "page" : undefined
                                         }
-                                        className={`group flex items-center justify-between rounded-xl px-3 py-3 text-sm font-medium transition-all ${active
-                                            ? "bg-primary/10 text-primary"
-                                            : "text-text-secondary hover:bg-primary/5 hover:text-primary"
+                                        className={`group flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 py-3 text-sm font-medium transition-all ${active
+                                                ? "bg-primary/10 text-primary"
+                                                : "text-text-secondary hover:bg-primary/5 hover:text-primary"
                                             }`}
                                     >
-                                        <span className="flex items-center gap-3">
+                                        <span className="flex min-w-0 items-center gap-3">
                                             <Icon
                                                 size={18}
-                                                className={
-                                                    active
+                                                className={`shrink-0 ${active
                                                         ? "text-primary"
                                                         : "text-text-muted group-hover:text-primary"
-                                                }
+                                                    }`}
                                             />
-                                            {label}
+
+                                            <span className="truncate">
+                                                {label}
+                                            </span>
                                         </span>
+
                                         {active && (
-                                            <ChevronRight size={15} />
+                                            <ChevronRight
+                                                size={15}
+                                                className="shrink-0"
+                                            />
                                         )}
                                     </Link>
                                 );
@@ -171,14 +176,14 @@ export default function AdminSidebar({
                 ))}
             </nav>
 
-            <div className="mt-8 border-t border-border pt-5">
+            <div className="mt-5 shrink-0 border-t border-border pt-5">
                 <Link
                     href="/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mb-5 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-text-secondary transition-colors hover:bg-primary/5 hover:text-primary"
                 >
-                    <ExternalLink size={17} />
+                    <ExternalLink size={17} className="shrink-0" />
                     Voir le portfolio
                 </Link>
                 <div className="flex items-center gap-3 rounded-xl border border-border bg-bg-primary p-3">
@@ -201,11 +206,9 @@ export default function AdminSidebar({
                     disabled={loggingOut}
                     className="mt-3 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-text-secondary transition-colors hover:bg-red-500/10 hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                    <LogOut size={17} />
-                    {loggingOut
-                        ? "Déconnexion..."
-                        : "Déconnexion"
-                    }
+                    <LogOut size={17} className="shrink-0" />
+
+                    {loggingOut ? "Déconnexion..." : "Déconnexion"}
                 </button>
             </div>
         </>
@@ -240,7 +243,7 @@ export default function AdminSidebar({
                 </button>
             </div>
 
-            <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-bg-card p-5 md:flex">
+            <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col overflow-hidden border-r border-border bg-bg-card p-5 md:flex">
                 {navigation}
             </aside>
 
@@ -254,9 +257,9 @@ export default function AdminSidebar({
                         aria-modal="true"
                         aria-label="Navigation administrateur"
                         onClick={(event) => event.stopPropagation()}
-                        className="flex h-full w-[min(300px,85vw)] flex-col overflow-y-auto border-r border-border bg-bg-card p-5 shadow-2xl"
+                        className="flex h-dvh w-[min(300px,85vw)] flex-col overflow-hidden border-r border-border bg-bg-card p-5 shadow-2xl"
                     >
-                        <div className="mb-5 flex justify-end">
+                        <div className="mb-5 flex shrink-0 justify-end">
                             <button
                                 type="button"
                                 onClick={closeMenu}
@@ -266,6 +269,7 @@ export default function AdminSidebar({
                                 <X size={18} />
                             </button>
                         </div>
+
                         {navigation}
                     </aside>
                 </div>
