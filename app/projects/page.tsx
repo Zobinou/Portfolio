@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -19,7 +18,7 @@ import { projects as staticProjects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Projets | Zo Lantosoa",
   description:
-    "Découvrez les projets de Niritsiafoy Lantosoa, ses réalisations et les technologies utilisées.",
+    "Découvrez les projets de Zo Lantosoa, ses réalisations et les technologies utilisées.",
 };
 
 interface ProjectCard {
@@ -65,7 +64,6 @@ async function ProjectsContent() {
 
   return (
     <>
-      {/* En-tête */}
       <div className="mx-auto mt-12 max-w-3xl text-center md:mt-16">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2">
           <Sparkles className="h-4 w-4 text-primary" />
@@ -99,7 +97,6 @@ async function ProjectsContent() {
         </div>
       </div>
 
-      {/* Grille des projets */}
       {projects.length > 0 ? (
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-7">
           {projects.map((project, index) => {
@@ -114,7 +111,6 @@ async function ProjectsContent() {
               >
                 <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-bg-card shadow-sm transition-all duration-500 group-hover:-translate-y-2 group-hover:border-primary/40 group-hover:shadow-2xl group-hover:shadow-primary/10">
 
-                  {/* Image */}
                   <div className="relative aspect-16/11 overflow-hidden bg-bg-secondary">
                     <Image
                       src={project.image}
@@ -147,7 +143,6 @@ async function ProjectsContent() {
                     </div>
                   </div>
 
-                  {/* Contenu */}
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <h2 className="font-display text-lg font-bold leading-snug text-text-primary transition-colors duration-300 group-hover:text-primary sm:text-xl">
                       {project.titre}
@@ -157,7 +152,6 @@ async function ProjectsContent() {
                       {project.description}
                     </p>
 
-                    {/* Types du projet */}
                     {(project.typeProjet || project.typeApplication) && (
                       <div className="mt-4 flex flex-wrap gap-2">
                         {project.typeProjet && (
@@ -178,7 +172,6 @@ async function ProjectsContent() {
                       </div>
                     )}
 
-                    {/* Technologies */}
                     {technologies.length > 0 && (
                       <div className="mt-5 flex flex-wrap gap-2">
                         {technologies.map((technology, techIndex) => (

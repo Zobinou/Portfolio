@@ -7,7 +7,7 @@ import Experience from "@/components/sections/Experience";
 import { api } from "@/lib/api";
 
 export const metadata: Metadata = {
-    title: "À propos | Niritsiafoy Lantosoa",
+    title: "À propos | Zo Lantosoa",
     description:
         "Découvrez le parcours, la formation et l'expérience professionnelle de Niritsiafoy Lantosoa.",
 };

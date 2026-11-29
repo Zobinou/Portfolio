@@ -6,6 +6,8 @@ import {
 } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 
 export const ADMIN_COOKIE_NAME = "portfolio_admin_session";
 
@@ -96,4 +98,29 @@ export async function requireAdmin(): Promise<void> {
     if (!verifyAdminSession(token)) {
         redirect("/");
     }
+}
+
+const ADMIN_EMAILS = (
+    process.env.ADMIN_EMAILS ?? ""
+)
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+
+export async function getAdminSession() {
+    const session = await auth.api.getSession({
+        headers: await headers(),
+    });
+
+    if (!session?.user) {
+        return null;
+    }
+
+    const email = session.user.email.toLowerCase();
+
+    if (!ADMIN_EMAILS.includes(email)) {
+        return null;
+    }
+
+    return session;
 }

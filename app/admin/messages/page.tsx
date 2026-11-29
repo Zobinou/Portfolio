@@ -180,7 +180,6 @@ function MessageCard({
             )}
 
             <div className="p-5 sm:p-6">
-                {/* En-tête du message */}
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                     <div className="flex min-w-0 items-start gap-3">
                         <div
@@ -240,7 +239,6 @@ function MessageCard({
                     </div>
                 </div>
 
-                {/* Message initial */}
                 <div className="mt-5 rounded-xl border border-border/70 bg-bg-primary/40 p-4 sm:p-5">
                     <div className="mb-3 flex items-center gap-2 text-xs font-semibold text-text-secondary">
                         <MessageSquare size={14} className="text-primary" />
@@ -252,7 +250,6 @@ function MessageCard({
                     </p>
                 </div>
 
-                {/* Notification Gmail */}
                 <div className="mt-4 flex flex-wrap items-center gap-2 text-[11px]">
                     {message.emailNotificationStatus === "SENT" && (
                         <span className="rounded-full bg-emerald-500/10 px-3 py-1.5 font-semibold text-emerald-500">
@@ -273,7 +270,6 @@ function MessageCard({
                     )}
                 </div>
 
-                {/* Historique des réponses */}
                 {message.replies?.length > 0 && (
                     <div className="mt-6 space-y-3">
                         <div className="flex items-center justify-between">
@@ -314,7 +310,6 @@ function MessageCard({
                     </div>
                 )}
 
-                {/* Résultat d'envoi */}
                 {replySuccess && (
                     <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs text-emerald-500">
                         <CheckCircle2 size={15} />
@@ -322,7 +317,6 @@ function MessageCard({
                     </div>
                 )}
 
-                {/* Erreur de réponse */}
                 {replyError && (
                     <div
                         role="alert"
@@ -333,7 +327,6 @@ function MessageCard({
                     </div>
                 )}
 
-                {/* Actions */}
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap gap-2">
                         <button
@@ -387,7 +380,6 @@ function MessageCard({
                     </button>
                 </div>
 
-                {/* Formulaire de réponse Dashboard */}
                 {replyOpen && (
                     <form
                         onSubmit={submitReply}
@@ -600,7 +592,6 @@ export default function MessagesPage() {
         [router],
     );
 
-    // Chargement initial et synchronisation Gmail toutes les minutes.
     useEffect(() => {
         const initialLoad = window.setTimeout(() => {
             void loadMessages();
@@ -620,7 +611,6 @@ export default function MessagesPage() {
         void loadMessages(true);
     };
 
-    // Marquer comme lu / non lu
     const markRead = async (id: string, read: boolean) => {
         setUpdatingId(id);
         setError(null);
@@ -731,8 +721,6 @@ export default function MessagesPage() {
 
     return (
         <div className="mx-auto w-full max-w-[1600px] space-y-7 pb-10">
-
-            {/* En-tête */}
             <header className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                 <div>
                     <div className="mb-2 flex items-center gap-2 text-xs font-medium text-text-muted">
@@ -766,7 +754,6 @@ export default function MessagesPage() {
                 </button>
             </header>
 
-            {/* Présentation */}
             <section className="relative overflow-hidden rounded-2xl border border-border bg-bg-card p-5 sm:p-7">
                 <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
 
@@ -815,7 +802,6 @@ export default function MessagesPage() {
                 </div>
             </section>
 
-            {/* Statistiques */}
             <section>
                 <div className="mb-4">
                     <h2 className="text-lg font-bold text-text-primary">
@@ -854,7 +840,6 @@ export default function MessagesPage() {
                 </div>
             </section>
 
-            {/* Boîte de réception */}
             <section className="space-y-5">
                 <div>
                     <h2 className="text-lg font-bold text-text-primary">
@@ -867,7 +852,6 @@ export default function MessagesPage() {
                     </p>
                 </div>
 
-                {/* Filtres */}
                 <div className="rounded-2xl border border-border bg-bg-card p-4 sm:p-5">
                     <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
                         <div className="flex flex-wrap items-center gap-2">
@@ -935,7 +919,6 @@ export default function MessagesPage() {
                     </div>
                 </div>
 
-                {/* Erreur */}
                 {error && (
                     <div
                         role="alert"
@@ -964,7 +947,6 @@ export default function MessagesPage() {
                     </div>
                 )}
 
-                {/* Contenu */}
                 {loading ? (
                     <MessageSkeleton />
                 ) : filteredMessages.length > 0 ? (

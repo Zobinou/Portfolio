@@ -120,7 +120,6 @@ export default function AdminProjects() {
         };
     }, [router]);
 
-    // Actualiser la liste
     const refresh = async () => {
         setLoading(true);
         setError(null);
@@ -159,7 +158,6 @@ export default function AdminProjects() {
         }
     };
 
-    // Recherche par titre, slug, description, type et technologie
     const filteredItems = useMemo(() => {
         const query = search.trim().toLowerCase();
 
@@ -168,12 +166,12 @@ export default function AdminProjects() {
         return items.filter((project) => {
             const projectType = project.typeProjet
                 ? projectTypeLabels[project.typeProjet] ??
-                  project.typeProjet
+                project.typeProjet
                 : "";
 
             const applicationType = project.typeApplication
                 ? applicationTypeLabels[project.typeApplication] ??
-                  project.typeApplication
+                project.typeApplication
                 : "";
 
             return (
@@ -193,7 +191,6 @@ export default function AdminProjects() {
         (item) => item.featured
     ).length;
 
-    // Supprimer un projet
     const remove = async (id: string) => {
         const confirmed = window.confirm(
             "Voulez-vous vraiment supprimer ce projet ? Cette action est irréversible."
@@ -242,8 +239,6 @@ export default function AdminProjects() {
 
     return (
         <div className="mx-auto w-full max-w-[1600px] space-y-7 pb-10">
-
-            {/* En-tête */}
             <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                     <p className="mb-2 text-xs font-medium text-text-muted">
@@ -267,7 +262,6 @@ export default function AdminProjects() {
                 </Link>
             </header>
 
-            {/* Statistiques */}
             <section className="grid gap-4 sm:grid-cols-2">
                 <div className="flex items-center gap-4 rounded-2xl border border-border bg-bg-card p-5">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
@@ -302,10 +296,7 @@ export default function AdminProjects() {
                 </div>
             </section>
 
-            {/* Liste des projets */}
             <section className="overflow-hidden rounded-2xl border border-border bg-bg-card">
-
-                {/* Barre de recherche */}
                 <div className="flex flex-col justify-between gap-4 border-b border-border p-5 sm:flex-row sm:items-center">
                     <div>
                         <h2 className="font-semibold text-text-primary">
@@ -363,7 +354,6 @@ export default function AdminProjects() {
                     </div>
                 </div>
 
-                {/* Erreur */}
                 {error && (
                     <div
                         role="alert"
@@ -381,7 +371,6 @@ export default function AdminProjects() {
                     </div>
                 )}
 
-                {/* Chargement */}
                 {loading ? (
                     <div className="space-y-3 p-5">
                         {Array.from({ length: 4 }).map((_, i) => (
@@ -399,7 +388,6 @@ export default function AdminProjects() {
                                 key={project.id}
                                 className="group flex flex-col justify-between gap-4 p-5 transition-colors hover:bg-primary/5 sm:flex-row sm:items-center"
                             >
-                                {/* Informations */}
                                 <div className="flex min-w-0 items-start gap-4">
                                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-sm font-bold text-primary">
                                         {project.numero || (
@@ -425,7 +413,6 @@ export default function AdminProjects() {
                                             /{project.slug}
                                         </p>
 
-                                        {/* Classifications */}
                                         <div className="mt-2 flex flex-wrap gap-2">
                                             {project.typeProjet && (
                                                 <span className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[10px] font-semibold text-primary">
@@ -448,7 +435,6 @@ export default function AdminProjects() {
                                             {project.description}
                                         </p>
 
-                                        {/* Technologies */}
                                         {project.technologies &&
                                             project.technologies.length > 0 && (
                                                 <div className="mt-3 flex flex-wrap gap-1.5">
@@ -473,7 +459,6 @@ export default function AdminProjects() {
                                     </div>
                                 </div>
 
-                                {/* Actions */}
                                 <div className="flex shrink-0 items-center gap-2 sm:justify-end">
                                     <Link
                                         href={`/admin/projects/${project.id}`}
@@ -514,7 +499,6 @@ export default function AdminProjects() {
                         ))}
                     </div>
                 ) : (
-                    /* Liste vide */
                     <div className="px-5 py-16 text-center">
                         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                             {search ? (

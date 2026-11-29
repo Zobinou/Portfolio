@@ -1,11 +1,8 @@
-
 import { Suspense } from "react";
 import type { Metadata } from "next";
-
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
 import {
     ArrowLeft,
     ArrowUpRight,
@@ -14,7 +11,6 @@ import {
     ExternalLink,
     Code2,
 } from "lucide-react";
-
 import { api } from "@/lib/api";
 
 interface PageProps {
@@ -77,7 +73,6 @@ function driveThumbnail(url: string, size = 1200): string {
     }
 }
 
-// Métadonnées dynamiques
 export async function generateMetadata({
     params,
 }: PageProps): Promise<Metadata> {
@@ -127,7 +122,6 @@ export async function generateMetadata({
     }
 }
 
-// Contenu de la page
 async function ProjectDetailContent({
     params,
 }: PageProps) {
@@ -176,21 +170,16 @@ async function ProjectDetailContent({
 
     return (
         <main className="relative isolate min-h-screen overflow-hidden bg-bg-primary px-5 pb-20 pt-28 sm:px-8 lg:px-12">
-
-            {/* Décorations */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-40 top-40 -z-10 h-96 w-96 rounded-full bg-primary/10 blur-[120px]"
             />
-
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-40 top-[45%] -z-10 h-96 w-96 rounded-full bg-accent-blue/10 blur-[120px]"
             />
-
             <div className="mx-auto max-w-6xl">
 
-                {/* Retour */}
                 <Link
                     href="/projects"
                     className="group inline-flex items-center gap-2 rounded-full border border-text-secondary/10 bg-bg-card px-5 py-3 text-sm font-medium text-text-secondary transition-all duration-300 hover:border-primary/40 hover:text-primary"
@@ -203,7 +192,6 @@ async function ProjectDetailContent({
                     Retour aux projets
                 </Link>
 
-                {/* En-tête */}
                 <section className="mt-12">
                     <div className="mb-6 flex flex-wrap items-center gap-3">
                         <span className="rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
@@ -225,7 +213,6 @@ async function ProjectDetailContent({
                         {description}
                     </p>
 
-                    {/* Classifications */}
                     <div className="mt-7 flex flex-wrap gap-3">
                         {project.typeProjet && (
                             <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary sm:text-sm">
@@ -244,7 +231,6 @@ async function ProjectDetailContent({
                         )}
                     </div>
 
-                    {/* Technologies */}
                     {technologies.length > 0 && (
                         <div className="mt-8">
                             <div className="mb-3 flex items-center gap-2 text-sm font-semibold text-text-primary">
@@ -265,7 +251,6 @@ async function ProjectDetailContent({
                         </div>
                     )}
 
-                    {/* Lien externe */}
                     {project.lien && (
                         <div className="mt-8">
                             <a
@@ -281,7 +266,6 @@ async function ProjectDetailContent({
                     )}
                 </section>
 
-                {/* Image principale */}
                 {coverImage && (
                     <section className="mt-14">
                         <div className="group relative aspect-video overflow-hidden rounded-2xl border border-text-secondary/10 bg-bg-card shadow-2xl shadow-black/10 sm:rounded-3xl">
@@ -299,7 +283,6 @@ async function ProjectDetailContent({
                     </section>
                 )}
 
-                {/* Description détaillée */}
                 {project.descriptionLongue && (
                     <section className="mt-16">
                         <div className="max-w-4xl">
@@ -318,7 +301,6 @@ async function ProjectDetailContent({
                     </section>
                 )}
 
-                {/* Galerie */}
                 {galleryPhotos.length > 0 && (
                     <section className="mt-16">
                         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -370,7 +352,6 @@ async function ProjectDetailContent({
                     </section>
                 )}
 
-                {/* Aucun visuel */}
                 {!coverImage && galleryPhotos.length === 0 && (
                     <div className="mt-14 rounded-2xl border border-dashed border-text-secondary/20 bg-bg-card p-10 text-center">
                         <Images
@@ -384,7 +365,6 @@ async function ProjectDetailContent({
                     </div>
                 )}
 
-                {/* Pied de page */}
                 <div className="mt-20 border-t border-text-secondary/10 pt-10">
                     <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
                         <div>
@@ -415,7 +395,6 @@ async function ProjectDetailContent({
     );
 }
 
-// Skeleton de chargement
 function ProjectDetailLoading() {
     return (
         <main className="min-h-screen animate-pulse bg-bg-primary px-5 pt-32 sm:px-8 lg:px-12">

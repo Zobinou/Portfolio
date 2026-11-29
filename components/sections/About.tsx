@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -168,7 +167,6 @@ export default function About() {
             id="about"
             className="relative isolate scroll-mt-20 overflow-hidden py-20 md:py-28 lg:py-32"
         >
-            {/* Décorations */}
             <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-40 top-20 -z-10 h-96 w-96 rounded-full bg-primary/10 blur-[120px]"
@@ -180,8 +178,6 @@ export default function About() {
             />
 
             <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 sm:px-8 md:grid-cols-[1.05fr_0.95fr] md:gap-12 lg:gap-20 lg:px-10">
-
-                {/* Présentation */}
                 <FadeIn direction="right">
                     <div className="relative text-center md:text-left">
 
@@ -205,7 +201,6 @@ export default function About() {
                             {about.description}
                         </p>
 
-                        {/* Encadré secondaire */}
                         <div className="mx-auto mt-8 flex max-w-md items-center gap-3 rounded-2xl border border-border/70 bg-bg-card/70 p-4 text-left shadow-sm backdrop-blur-sm md:mx-0">
                             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                 <Rocket className="h-5 w-5" />

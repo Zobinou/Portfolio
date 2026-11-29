@@ -35,6 +35,16 @@ const links = [
         ],
     },
     {
+        title: "MON COMPTE",
+        items: [
+            {
+                href: "/admin/profile",
+                label: "Mon profil",
+                Icon: UserRound,
+            },
+        ],
+    },
+    {
         title: "GESTION DU PORTFOLIO",
         items: [
             { href: "/admin/about", label: "À propos", Icon: Info },

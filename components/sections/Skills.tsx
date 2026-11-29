@@ -46,10 +46,8 @@ function SkillCard({
           className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/5 blur-3xl transition-colors duration-500 group-hover:bg-primary/15"
         />
 
-        {/* Card header */}
         <div className="relative flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            {/* Technology icon */}
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-accent-blue text-white shadow-lg shadow-primary/20 transition-all duration-500 group-hover:scale-110 group-hover:rotate-3">
               {createElement(getIcon(skill.icon), {
                 className: "h-6 w-6",
