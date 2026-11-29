@@ -1,18 +1,22 @@
-import { connection } from "next/server";
-import { NextResponse } from "next/server";
+import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 
 export async function GET() {
-    try {
-        await connection();
+    await connection();
 
+    try {
         const session = await requireAdmin();
 
         if (!session) {
             return NextResponse.json(
                 { error: "Unauthorized" },
-                { status: 401 }
+                {
+                    status: 401,
+                    headers: {
+                        "Cache-Control": "private, no-store, max-age=0",
+                    },
+                }
             );
         }
 
@@ -46,6 +50,7 @@ export async function GET() {
             prisma.testimonial.count(),
         ]);
 
+        // Calcul du nombre d'utilisations de chaque technologie.
         const technologyMap: Record<string, number> = {};
 
         projects.forEach((project) => {
@@ -67,6 +72,7 @@ export async function GET() {
             .sort((a, b) => b.count - a.count)
             .slice(0, 7);
 
+        // Nombre de projets mis en avant.
         const featuredProjects = projects.filter(
             (project) => project.featured
         ).length;
@@ -120,12 +126,8 @@ export async function GET() {
                 },
             }
         );
-
     } catch (error) {
-        console.error(
-            "Dashboard statistics error:",
-            error
-        );
+        console.error("Dashboard statistics error:", error);
 
         return NextResponse.json(
             {
