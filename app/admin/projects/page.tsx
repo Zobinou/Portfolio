@@ -61,7 +61,6 @@ export default function AdminProjects() {
     const [error, setError] = useState<string | null>(null);
     const [deleting, setDeleting] = useState<string | null>(null);
 
-    // Chargement initial
     useEffect(() => {
         let cancelled = false;
 

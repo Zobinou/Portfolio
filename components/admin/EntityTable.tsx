@@ -16,8 +16,11 @@ import {
     FilePlus2,
     AlertCircle,
     Inbox,
+    Loader2,
 } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
+import { notifyAdmin } from "@/lib/admin-notifications";
 import type { EntityKey } from "@/lib/admin/schemas";
 
 interface Column {
@@ -70,6 +73,22 @@ function formatValue(value: unknown): string {
     return String(value);
 }
 
+function getResponseMessage(
+    payload: unknown,
+    fallback: string
+): string {
+    if (
+        payload &&
+        typeof payload === "object" &&
+        "message" in payload &&
+        typeof (payload as Record<string, unknown>).message === "string"
+    ) {
+        return (payload as Record<string, string>).message;
+    }
+
+    return fallback;
+}
+
 export default function EntityTable({
     entity,
     title,
@@ -84,6 +103,7 @@ export default function EntityTable({
     const [refreshing, setRefreshing] = useState(false);
     const [deleting, setDeleting] = useState<string | null>(null);
     const [actionError, setActionError] = useState<string | null>(null);
+
     const items = useMemo(
         () =>
             snapshot?.entity === entity
@@ -91,9 +111,11 @@ export default function EntityTable({
                 : [],
         [snapshot, entity]
     );
+
     const loading =
         (!snapshot || snapshot.entity !== entity) &&
         (!loadError || loadError.entity !== entity);
+
     const error =
         loadError?.entity === entity
             ? loadError.message
@@ -104,12 +126,14 @@ export default function EntityTable({
 
         const controller = new AbortController();
 
-        fetch(`/api/admin/${entity}`, {
-            method: "GET",
-            cache: "no-store",
-            signal: controller.signal,
-        })
-            .then(async (response): Promise<Row[] | null> => {
+        const load = async () => {
+            try {
+                const response = await fetch(`/api/admin/${entity}`, {
+                    method: "GET",
+                    cache: "no-store",
+                    signal: controller.signal,
+                });
+
                 if (response.status === 401) {
                     if (!cancelled) {
                         router.replace(
@@ -118,12 +142,20 @@ export default function EntityTable({
                             )}`
                         );
                     }
-                    return null;
+
+                    return;
                 }
 
                 if (!response.ok) {
+                    const payload: unknown = await response
+                        .json()
+                        .catch(() => null);
+
                     throw new Error(
-                        "Erreur lors du chargement des données."
+                        getResponseMessage(
+                            payload,
+                            "Erreur lors du chargement des données."
+                        )
                     );
                 }
 
@@ -135,34 +167,42 @@ export default function EntityTable({
                     );
                 }
 
-                return data as Row[];
-            })
-            .then((data) => {
-                if (cancelled || data === null) return;
+                if (cancelled) return;
 
                 setSnapshot({
                     entity,
-                    items: data,
+                    items: data as Row[],
                 });
 
                 setLoadError(null);
-            })
-            .catch((err: unknown) => {
+            } catch (err: unknown) {
                 if (
                     cancelled ||
+                    controller.signal.aborted ||
                     (err instanceof Error && err.name === "AbortError")
                 ) {
                     return;
                 }
 
+                const message =
+                    err instanceof Error
+                        ? err.message
+                        : "Une erreur est survenue pendant le chargement.";
+
                 setLoadError({
                     entity,
-                    message:
-                        err instanceof Error
-                            ? err.message
-                            : "Une erreur est survenue.",
+                    message,
                 });
-            });
+
+                notifyAdmin("Chargement impossible", {
+                    type: "error",
+                    description: message,
+                    duration: 6000,
+                });
+            }
+        };
+
+        void load();
 
         return () => {
             cancelled = true;
@@ -186,33 +226,51 @@ export default function EntityTable({
                         `/admin/${entity}`
                     )}`
                 );
+
                 return;
             }
 
+            const payload: unknown = await response
+                .json()
+                .catch(() => null);
+
             if (!response.ok) {
                 throw new Error(
-                    "Impossible d'actualiser les données."
+                    getResponseMessage(
+                        payload,
+                        "Impossible d'actualiser les données."
+                    )
                 );
             }
 
-            const data: unknown = await response.json();
-
-            if (!Array.isArray(data)) {
+            if (!Array.isArray(payload)) {
                 throw new Error("Format de données invalide.");
             }
 
             setSnapshot({
                 entity,
-                items: data as Row[],
+                items: payload as Row[],
             });
 
             setLoadError(null);
+
+            notifyAdmin("Liste actualisée", {
+                type: "info",
+                description: `Les données de ${title.toLowerCase()} ont été actualisées.`,
+            });
         } catch (err) {
-            setActionError(
+            const message =
                 err instanceof Error
                     ? err.message
-                    : "Une erreur est survenue."
-            );
+                    : "Une erreur est survenue pendant l'actualisation.";
+
+            setActionError(message);
+
+            notifyAdmin("Actualisation impossible", {
+                type: "error",
+                description: message,
+                duration: 6000,
+            });
         } finally {
             setRefreshing(false);
         }
@@ -244,7 +302,7 @@ export default function EntityTable({
 
         try {
             const response = await fetch(
-                `/api/admin/${entity}/${id}`,
+                `/api/admin/${entity}/${encodeURIComponent(id)}`,
                 {
                     method: "DELETE",
                 }
@@ -256,12 +314,20 @@ export default function EntityTable({
                         `/admin/${entity}`
                     )}`
                 );
+
                 return;
             }
 
+            const payload: unknown = await response
+                .json()
+                .catch(() => null);
+
             if (!response.ok) {
                 throw new Error(
-                    "La suppression de cet élément a échoué."
+                    getResponseMessage(
+                        payload,
+                        "La suppression de cet élément a échoué."
+                    )
                 );
             }
 
@@ -277,12 +343,26 @@ export default function EntityTable({
                     ),
                 };
             });
+
+            notifyAdmin("Suppression réussie", {
+                type: "success",
+                description: `L'élément de ${title.toLowerCase()} a été supprimé.`,
+            });
+
+            router.refresh();
         } catch (err) {
-            setActionError(
+            const message =
                 err instanceof Error
                     ? err.message
-                    : "Une erreur est survenue."
-            );
+                    : "Une erreur est survenue pendant la suppression.";
+
+            setActionError(message);
+
+            notifyAdmin("Échec de la suppression", {
+                type: "error",
+                description: message,
+                duration: 6000,
+            });
         } finally {
             setDeleting(null);
         }
@@ -298,14 +378,16 @@ export default function EntityTable({
                         <span>/</span>
                         <span>Gestion du contenu</span>
                     </div>
+
                     <h1 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">
                         {title}
                     </h1>
+
                     <p className="mt-2 max-w-2xl text-sm leading-6 text-text-secondary">
-                        Consultez, recherchez et gérez les informations
-                        enregistrées dans cette section de votre portfolio.
+                        Consultez, recherchez et gérez les informations enregistrées dans cette section de votre portfolio.
                     </p>
                 </div>
+
                 <Link
                     href={`/admin/${entity}/new`}
                     className="shrink-0"
@@ -323,13 +405,16 @@ export default function EntityTable({
                         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                             <Layers3 size={21} />
                         </div>
+
                         <span className="text-xs font-medium text-text-muted">
                             Total
                         </span>
                     </div>
+
                     <p className="mt-4 text-3xl font-bold tabular-nums text-text-primary">
                         {loading ? "—" : items.length}
                     </p>
+
                     <p className="mt-1 text-sm text-text-secondary">
                         Éléments enregistrés
                     </p>
@@ -340,13 +425,16 @@ export default function EntityTable({
                         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/10 text-sky-500">
                             <Search size={21} />
                         </div>
+
                         <span className="text-xs font-medium text-text-muted">
                             Recherche
                         </span>
                     </div>
+
                     <p className="mt-4 text-3xl font-bold tabular-nums text-text-primary">
                         {loading ? "—" : filteredItems.length}
                     </p>
+
                     <p className="mt-1 text-sm text-text-secondary">
                         Résultats correspondants
                     </p>
@@ -357,13 +445,16 @@ export default function EntityTable({
                         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500">
                             <FilePlus2 size={21} />
                         </div>
+
                         <span className="text-xs font-medium text-text-muted">
                             Structure
                         </span>
                     </div>
+
                     <p className="mt-4 text-3xl font-bold tabular-nums text-text-primary">
                         {columns.length}
                     </p>
+
                     <p className="mt-1 text-sm text-text-secondary">
                         Colonnes d&apos;informations
                     </p>
@@ -376,11 +467,11 @@ export default function EntityTable({
                         <h2 className="font-semibold text-text-primary">
                             Liste des éléments
                         </h2>
+
                         <p className="mt-1 text-xs text-text-muted">
                             {loading
                                 ? "Chargement des données..."
-                                : `${filteredItems.length} élément(s) affiché(s) sur ${items.length}`
-                            }
+                                : `${filteredItems.length} élément(s) affiché(s) sur ${items.length}`}
                         </p>
                     </div>
 
@@ -390,6 +481,7 @@ export default function EntityTable({
                                 size={17}
                                 className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
                             />
+
                             <input
                                 type="search"
                                 value={search}
@@ -419,12 +511,15 @@ export default function EntityTable({
                             disabled={refreshing || loading}
                             className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm font-medium text-text-secondary transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                            <RefreshCw
-                                size={15}
-                                className={
-                                    refreshing ? "animate-spin" : ""
-                                }
-                            />
+                            {refreshing ? (
+                                <Loader2
+                                    size={15}
+                                    className="animate-spin"
+                                />
+                            ) : (
+                                <RefreshCw size={15} />
+                            )}
+
                             Actualiser
                         </button>
                     </div>
@@ -439,14 +534,17 @@ export default function EntityTable({
                             size={18}
                             className="mt-0.5 shrink-0"
                         />
+
                         <div className="flex-1">
                             <p className="font-semibold">
                                 Une erreur est survenue
                             </p>
+
                             <p className="mt-1">
                                 {error || actionError}
                             </p>
                         </div>
+
                         <button
                             type="button"
                             onClick={() => {
@@ -475,9 +573,11 @@ export default function EntityTable({
                             size={32}
                             className="mx-auto text-red-500"
                         />
+
                         <p className="mt-4 font-semibold text-text-primary">
                             Impossible de charger les données
                         </p>
+
                         <button
                             type="button"
                             onClick={() => void refresh()}
@@ -486,7 +586,6 @@ export default function EntityTable({
                             Réessayer
                         </button>
                     </div>
-
                 ) : filteredItems.length > 0 ? (
                     <>
                         <div className="hidden overflow-x-auto lg:block">
@@ -502,6 +601,7 @@ export default function EntityTable({
                                                 {column.label}
                                             </th>
                                         ))}
+
                                         <th
                                             scope="col"
                                             className="w-32 px-5 py-4 text-right text-xs font-semibold uppercase tracking-wide text-text-secondary"
@@ -534,21 +634,22 @@ export default function EntityTable({
                                             <td className="px-5 py-4">
                                                 <div className="flex justify-end gap-2">
                                                     <Link
-                                                        href={`/admin/${entity}/${row.id}`}
+                                                        href={`/admin/${entity}/${encodeURIComponent(row.id)}`}
                                                         aria-label={`Modifier ${row.id}`}
                                                         className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:border-primary hover:bg-primary/10 hover:text-primary"
                                                     >
                                                         <Pencil size={15} />
                                                     </Link>
+
                                                     <button
                                                         type="button"
                                                         onClick={() => void remove(row.id)}
-                                                        disabled={deleting === row.id}
+                                                        disabled={deleting !== null}
                                                         aria-label={`Supprimer ${row.id}`}
-                                                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-500 disabled:opacity-50"
+                                                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-secondary transition-colors hover:border-red-500/30 hover:bg-red-500/10 hover:text-red-500 disabled:cursor-not-allowed disabled:opacity-50"
                                                     >
                                                         {deleting === row.id ? (
-                                                            <RefreshCw
+                                                            <Loader2
                                                                 size={15}
                                                                 className="animate-spin"
                                                             />
@@ -556,8 +657,9 @@ export default function EntityTable({
                                                             <Trash2 size={15} />
                                                         )}
                                                     </button>
+
                                                     <Link
-                                                        href={`/admin/${entity}/${row.id}`}
+                                                        href={`/admin/${entity}/${encodeURIComponent(row.id)}`}
                                                         aria-label={`Ouvrir ${row.id}`}
                                                         className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors hover:bg-primary hover:text-white"
                                                     >
@@ -572,7 +674,6 @@ export default function EntityTable({
                         </div>
 
                         <div className="space-y-3 p-4 lg:hidden">
-
                             {filteredItems.map((row, index) => (
                                 <article
                                     key={row.id}
@@ -583,15 +684,18 @@ export default function EntityTable({
                                             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                                 <Layers3 size={19} />
                                             </div>
+
                                             <div className="min-w-0">
                                                 <p className="text-xs text-text-muted">
                                                     Élément {index + 1}
                                                 </p>
+
                                                 <p className="truncate text-xs font-medium text-text-secondary">
                                                     ID : {row.id}
                                                 </p>
                                             </div>
                                         </div>
+
                                         <ArrowUpRight
                                             size={16}
                                             className="shrink-0 text-text-muted"
@@ -607,6 +711,7 @@ export default function EntityTable({
                                                 <span className="text-xs font-medium text-text-muted">
                                                     {column.label}
                                                 </span>
+
                                                 <span className="wrap-break-word text-right text-sm text-text-primary">
                                                     {formatValue(row[column.key])}
                                                 </span>
@@ -616,27 +721,31 @@ export default function EntityTable({
 
                                     <div className="mt-4 flex gap-2 border-t border-border/60 pt-4">
                                         <Link
-                                            href={`/admin/${entity}/${row.id}`}
+                                            href={`/admin/${entity}/${encodeURIComponent(row.id)}`}
                                             className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-border text-sm font-medium text-text-secondary transition-colors hover:border-primary hover:text-primary"
                                         >
                                             <Pencil size={15} />
                                             Modifier
                                         </Link>
+
                                         <button
                                             type="button"
                                             onClick={() => void remove(row.id)}
-                                            disabled={deleting === row.id}
-                                            className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-red-500/20 text-sm font-medium text-red-500 transition-colors hover:bg-red-500/10 disabled:opacity-50"
+                                            disabled={deleting !== null}
+                                            className="flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border border-red-500/20 text-sm font-medium text-red-500 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             {deleting === row.id ? (
-                                                <RefreshCw
+                                                <Loader2
                                                     size={15}
                                                     className="animate-spin"
                                                 />
                                             ) : (
                                                 <Trash2 size={15} />
                                             )}
-                                            Supprimer
+
+                                            {deleting === row.id
+                                                ? "Suppression..."
+                                                : "Supprimer"}
                                         </button>
                                     </div>
                                 </article>
@@ -652,18 +761,19 @@ export default function EntityTable({
                                 <Inbox size={27} />
                             )}
                         </div>
+
                         <h3 className="mt-4 font-semibold text-text-primary">
                             {search
                                 ? "Aucun résultat trouvé"
-                                : `Aucun élément dans ${title.toLowerCase()}`
-                            }
+                                : `Aucun élément dans ${title.toLowerCase()}`}
                         </h3>
+
                         <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-muted">
                             {search
                                 ? "Essayez avec un autre terme de recherche."
-                                : "Commencez à enrichir votre portfolio en ajoutant votre premier élément."
-                            }
+                                : "Commencez à enrichir votre portfolio en ajoutant votre premier élément."}
                         </p>
+
                         {search ? (
                             <button
                                 type="button"

@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-
 import {
     LayoutDashboard,
     Folder,
@@ -20,8 +19,8 @@ import {
     ChevronRight,
     ExternalLink,
     UserRound,
+    Info,
 } from "lucide-react";
-
 import { authClient } from "@/lib/auth-client";
 
 const links = [
@@ -38,6 +37,7 @@ const links = [
     {
         title: "GESTION DU PORTFOLIO",
         items: [
+            { href: "/admin/about", label: "À propos", Icon: Info },
             { href: "/admin/projects", label: "Projets", Icon: Folder },
             { href: "/admin/skills", label: "Compétences", Icon: Sparkles },
             { href: "/admin/qualities", label: "Qualités", Icon: Award },

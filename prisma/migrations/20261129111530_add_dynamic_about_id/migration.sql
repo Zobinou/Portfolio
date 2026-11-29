@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "About" ALTER COLUMN "id" DROP DEFAULT;

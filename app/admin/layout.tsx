@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminBackground from "@/components/3d/AdminBackground";
+import { AdminNotificationProvider } from "@/components/admin/AdminNotificationsProvider";
 
 export const metadata: Metadata = {
     title: "Admin Dashboard de Zo Lantosoa | Data, technologie et innovation numérique",
@@ -56,7 +57,6 @@ function AdminSkeleton() {
         <div className="relative z-10 flex min-h-screen">
             <div className="hidden w-64 border-r border-border bg-bg-card/80 p-6 backdrop-blur-xl md:block">
                 <div className="h-6 w-24 animate-pulse rounded bg-text-secondary/10" />
-
                 <div className="mt-8 space-y-2">
                     {Array.from({ length: 6 }).map((_, i) => (
                         <div
@@ -66,7 +66,6 @@ function AdminSkeleton() {
                     ))}
                 </div>
             </div>
-
             <main className="flex-1 bg-bg-primary/25 p-6 backdrop-blur-[1px] lg:p-10">
                 <div className="h-8 w-48 animate-pulse rounded bg-text-secondary/10" />
             </main>
@@ -81,12 +80,12 @@ export default function AdminLayout({
 }) {
     return (
         <div className="relative isolate min-h-screen">
-            {/* Background 3D */}
             <AdminBackground />
-
-            {/* Dashboard */}
             <Suspense fallback={<AdminSkeleton />}>
-                <AdminContent>{children}</AdminContent>
+                <AdminContent>
+                    {children}
+                    <AdminNotificationProvider />
+                </AdminContent>
             </Suspense>
         </div>
     );

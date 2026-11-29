@@ -254,6 +254,28 @@ exports.Prisma.ContactReplyScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.AboutScalarFieldEnum = {
+  id: 'id',
+  badge: 'badge',
+  titlePrefix: 'titlePrefix',
+  titleHighlight: 'titleHighlight',
+  description: 'description',
+  highlightTitle: 'highlightTitle',
+  highlightDescription: 'highlightDescription',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.AboutStatScalarFieldEnum = {
+  id: 'id',
+  aboutId: 'aboutId',
+  icon: 'icon',
+  value: 'value',
+  label: 'label',
+  description: 'description',
+  order: 'order'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -317,7 +339,9 @@ exports.Prisma.ModelName = {
   Experience: 'Experience',
   Testimonial: 'Testimonial',
   ContactMessage: 'ContactMessage',
-  ContactReply: 'ContactReply'
+  ContactReply: 'ContactReply',
+  About: 'About',
+  AboutStat: 'AboutStat'
 };
 
 /**

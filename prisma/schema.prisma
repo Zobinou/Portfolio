@@ -149,6 +149,33 @@ model ContactReply {
   @@index([contactMessageId, createdAt])
 }
 
+model About {
+  id                   String @id @default(cuid())
+  badge                String @default("About Me")
+  titlePrefix          String @db.Text
+  titleHighlight       String
+  description          String @db.Text
+  highlightTitle       String
+  highlightDescription String @db.Text
+
+  stats AboutStat[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AboutStat {
+  id      String @id @default(cuid())
+  aboutId String
+  about   About  @relation(fields: [aboutId], references: [id], onDelete: Cascade)
+
+  icon        String @default("Code2")
+  value       String
+  label       String
+  description String @db.Text
+  order       Int    @default(0)
+}
+
 enum ContactMessageStatus {
   NEW
   IN_PROGRESS

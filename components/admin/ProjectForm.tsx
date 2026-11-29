@@ -6,15 +6,13 @@ import { useForm, useWatch } from "react-hook-form";
 import type { FieldError } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-
 import {
     projectSchema,
     PROJECT_TYPES,
     APPLICATION_TYPES,
 } from "@/lib/validations/admin";
-
+import { notifyAdmin } from "@/lib/admin-notifications";
 import { Button } from "@/components/ui/button";
-
 import {
     Card,
     CardContent,
@@ -22,9 +20,7 @@ import {
     CardTitle,
     CardDescription,
 } from "@/components/ui/card";
-
 import DrivePhotosInput from "./DrivePhotosInput";
-
 import {
     ArrowLeft,
     Save,
@@ -40,7 +36,6 @@ import {
     Layers3,
     Tags,
 } from "lucide-react";
-
 import Link from "next/link";
 
 type Form = z.infer<typeof projectSchema>;
@@ -79,6 +74,61 @@ const applicationTypeOptions: Record<
     DATA: "Data",
     OTHER: "Autre",
 };
+
+function getApiErrorMessage(
+    payload: unknown,
+    fallback: string
+): string {
+    if (!payload || typeof payload !== "object") {
+        return fallback;
+    }
+
+    const result = payload as Record<string, unknown>;
+
+    if (
+        typeof result.message === "string" &&
+        result.message.trim()
+    ) {
+        return result.message;
+    }
+
+    const apiError = result.error;
+
+    if (apiError && typeof apiError === "object") {
+        const errorObject = apiError as Record<string, unknown>;
+
+        const formErrors = errorObject.formErrors;
+
+        if (Array.isArray(formErrors)) {
+            const message = formErrors.find(
+                (item): item is string =>
+                    typeof item === "string" && Boolean(item.trim())
+            );
+
+            if (message) return message;
+        }
+
+        const fieldErrors = errorObject.fieldErrors;
+
+        if (
+            fieldErrors &&
+            typeof fieldErrors === "object"
+        ) {
+            for (const value of Object.values(fieldErrors)) {
+                if (!Array.isArray(value)) continue;
+
+                const message = value.find(
+                    (item): item is string =>
+                        typeof item === "string" && Boolean(item.trim())
+                );
+
+                if (message) return message;
+            }
+        }
+    }
+
+    return fallback;
+}
 
 function FieldErrorMessage({
     error,
@@ -158,12 +208,14 @@ export default function ProjectForm({
         setApiError(null);
         setSuccess(false);
 
+        const isEditing = Boolean(id);
+
         try {
-            const url = id
-                ? `/api/admin/projects/${id}`
+            const url = isEditing
+                ? `/api/admin/projects/${encodeURIComponent(id!)}`
                 : "/api/admin/projects";
 
-            const method = id ? "PATCH" : "POST";
+            const method = isEditing ? "PATCH" : "POST";
 
             const response = await fetch(url, {
                 method,
@@ -173,8 +225,12 @@ export default function ProjectForm({
                 body: JSON.stringify(data),
             });
 
+            const result: unknown = await response
+                .json()
+                .catch(() => null);
+
             if (response.status === 401) {
-                const redirectPath = id
+                const redirectPath = isEditing
                     ? `/admin/projects/${id}`
                     : "/admin/projects/new";
 
@@ -186,34 +242,55 @@ export default function ProjectForm({
             }
 
             if (!response.ok) {
-                const result = await response.json().catch(() => null);
-
-                const validationMessage =
-                    result?.error?.formErrors?.[0] ??
-                    Object.values(
-                        result?.error?.fieldErrors ?? {}
-                    )
-                        .flat()
-                        .find((message) => typeof message === "string");
-
                 throw new Error(
-                    result?.message ??
-                    validationMessage ??
-                    "Une erreur est survenue pendant l'enregistrement."
+                    getApiErrorMessage(
+                        result,
+                        "Une erreur est survenue pendant l'enregistrement."
+                    )
                 );
             }
 
             setSuccess(true);
 
+            notifyAdmin(
+                isEditing
+                    ? "Projet modifié avec succès"
+                    : "Projet créé avec succès",
+                {
+                    type: "success",
+                    description: isEditing
+                        ? `Le projet « ${data.titre} » a été mis à jour.`
+                        : `Le projet « ${data.titre} » a été ajouté à votre portfolio.`,
+                }
+            );
+
             router.push("/admin/projects");
             router.refresh();
         } catch (error) {
-            setApiError(
+            const message =
                 error instanceof Error
                     ? error.message
-                    : "Impossible d'enregistrer le projet."
-            );
+                    : "Impossible d'enregistrer le projet.";
+
+            console.error("[ProjectForm] Save error:", error);
+
+            setApiError(message);
+
+            notifyAdmin("Échec de l'enregistrement", {
+                type: "error",
+                description: message,
+                duration: 6000,
+            });
         }
+    };
+
+    const onInvalid = () => {
+        notifyAdmin("Vérification du formulaire", {
+            type: "warning",
+            description:
+                "Certains champs sont manquants ou invalides. Vérifiez les indications affichées dans le formulaire.",
+            duration: 6000,
+        });
     };
 
     return (
@@ -249,6 +326,7 @@ export default function ProjectForm({
                     </div>
                 </div>
             </header>
+
             {apiError && (
                 <div
                     role="alert"
@@ -259,12 +337,12 @@ export default function ProjectForm({
                         className="mt-0.5 shrink-0"
                     />
 
-                    <div>
+                    <div className="min-w-0">
                         <p className="font-semibold">
                             Échec de l&apos;enregistrement
                         </p>
 
-                        <p className="mt-1">
+                        <p className="mt-1 wrap-break-word">
                             {apiError}
                         </p>
                     </div>
@@ -282,7 +360,7 @@ export default function ProjectForm({
             )}
 
             <form
-                onSubmit={handleSubmit(onSubmit)}
+                onSubmit={handleSubmit(onSubmit, onInvalid)}
                 className="grid items-start gap-6 lg:grid-cols-3"
             >
                 <div className="space-y-6 lg:col-span-2">
@@ -306,7 +384,6 @@ export default function ProjectForm({
                         </CardHeader>
 
                         <CardContent className="space-y-5 pt-6">
-
                             <div>
                                 <label className={labelClass}>
                                     Titre du projet *
@@ -574,7 +651,6 @@ export default function ProjectForm({
                 </div>
 
                 <aside className="space-y-6">
-
                     <Card>
                         <CardHeader>
                             <div className="flex items-center gap-3">

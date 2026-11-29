@@ -73,6 +73,16 @@ export type ContactMessage = $Result.DefaultSelection<Prisma.$ContactMessagePayl
  * 
  */
 export type ContactReply = $Result.DefaultSelection<Prisma.$ContactReplyPayload>
+/**
+ * Model About
+ * 
+ */
+export type About = $Result.DefaultSelection<Prisma.$AboutPayload>
+/**
+ * Model AboutStat
+ * 
+ */
+export type AboutStat = $Result.DefaultSelection<Prisma.$AboutStatPayload>
 
 /**
  * Enums
@@ -391,6 +401,26 @@ export class PrismaClient<
     * ```
     */
   get contactReply(): Prisma.ContactReplyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.about`: Exposes CRUD operations for the **About** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Abouts
+    * const abouts = await prisma.about.findMany()
+    * ```
+    */
+  get about(): Prisma.AboutDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.aboutStat`: Exposes CRUD operations for the **AboutStat** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AboutStats
+    * const aboutStats = await prisma.aboutStat.findMany()
+    * ```
+    */
+  get aboutStat(): Prisma.AboutStatDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -849,7 +879,9 @@ export namespace Prisma {
     Experience: 'Experience',
     Testimonial: 'Testimonial',
     ContactMessage: 'ContactMessage',
-    ContactReply: 'ContactReply'
+    ContactReply: 'ContactReply',
+    About: 'About',
+    AboutStat: 'AboutStat'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -865,7 +897,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification" | "project" | "skill" | "quality" | "education" | "experience" | "testimonial" | "contactMessage" | "contactReply"
+      modelProps: "user" | "session" | "account" | "verification" | "project" | "skill" | "quality" | "education" | "experience" | "testimonial" | "contactMessage" | "contactReply" | "about" | "aboutStat"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1757,6 +1789,154 @@ export namespace Prisma {
           }
         }
       }
+      About: {
+        payload: Prisma.$AboutPayload<ExtArgs>
+        fields: Prisma.AboutFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AboutFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AboutFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>
+          }
+          findFirst: {
+            args: Prisma.AboutFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AboutFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>
+          }
+          findMany: {
+            args: Prisma.AboutFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>[]
+          }
+          create: {
+            args: Prisma.AboutCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>
+          }
+          createMany: {
+            args: Prisma.AboutCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AboutCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>[]
+          }
+          delete: {
+            args: Prisma.AboutDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>
+          }
+          update: {
+            args: Prisma.AboutUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>
+          }
+          deleteMany: {
+            args: Prisma.AboutDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AboutUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AboutUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>[]
+          }
+          upsert: {
+            args: Prisma.AboutUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutPayload>
+          }
+          aggregate: {
+            args: Prisma.AboutAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAbout>
+          }
+          groupBy: {
+            args: Prisma.AboutGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AboutGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AboutCountArgs<ExtArgs>
+            result: $Utils.Optional<AboutCountAggregateOutputType> | number
+          }
+        }
+      }
+      AboutStat: {
+        payload: Prisma.$AboutStatPayload<ExtArgs>
+        fields: Prisma.AboutStatFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AboutStatFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AboutStatFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>
+          }
+          findFirst: {
+            args: Prisma.AboutStatFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AboutStatFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>
+          }
+          findMany: {
+            args: Prisma.AboutStatFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>[]
+          }
+          create: {
+            args: Prisma.AboutStatCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>
+          }
+          createMany: {
+            args: Prisma.AboutStatCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AboutStatCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>[]
+          }
+          delete: {
+            args: Prisma.AboutStatDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>
+          }
+          update: {
+            args: Prisma.AboutStatUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>
+          }
+          deleteMany: {
+            args: Prisma.AboutStatDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AboutStatUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AboutStatUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>[]
+          }
+          upsert: {
+            args: Prisma.AboutStatUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AboutStatPayload>
+          }
+          aggregate: {
+            args: Prisma.AboutStatAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAboutStat>
+          }
+          groupBy: {
+            args: Prisma.AboutStatGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AboutStatGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AboutStatCountArgs<ExtArgs>
+            result: $Utils.Optional<AboutStatCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1892,6 +2072,8 @@ export namespace Prisma {
     testimonial?: TestimonialOmit
     contactMessage?: ContactMessageOmit
     contactReply?: ContactReplyOmit
+    about?: AboutOmit
+    aboutStat?: AboutStatOmit
   }
 
   /* Types for Logging */
@@ -2035,6 +2217,37 @@ export namespace Prisma {
    */
   export type ContactMessageCountOutputTypeCountRepliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ContactReplyWhereInput
+  }
+
+
+  /**
+   * Count Type AboutCountOutputType
+   */
+
+  export type AboutCountOutputType = {
+    stats: number
+  }
+
+  export type AboutCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    stats?: boolean | AboutCountOutputTypeCountStatsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * AboutCountOutputType without action
+   */
+  export type AboutCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutCountOutputType
+     */
+    select?: AboutCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * AboutCountOutputType without action
+   */
+  export type AboutCountOutputTypeCountStatsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AboutStatWhereInput
   }
 
 
@@ -15104,6 +15317,2256 @@ export namespace Prisma {
 
 
   /**
+   * Model About
+   */
+
+  export type AggregateAbout = {
+    _count: AboutCountAggregateOutputType | null
+    _min: AboutMinAggregateOutputType | null
+    _max: AboutMaxAggregateOutputType | null
+  }
+
+  export type AboutMinAggregateOutputType = {
+    id: string | null
+    badge: string | null
+    titlePrefix: string | null
+    titleHighlight: string | null
+    description: string | null
+    highlightTitle: string | null
+    highlightDescription: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AboutMaxAggregateOutputType = {
+    id: string | null
+    badge: string | null
+    titlePrefix: string | null
+    titleHighlight: string | null
+    description: string | null
+    highlightTitle: string | null
+    highlightDescription: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AboutCountAggregateOutputType = {
+    id: number
+    badge: number
+    titlePrefix: number
+    titleHighlight: number
+    description: number
+    highlightTitle: number
+    highlightDescription: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AboutMinAggregateInputType = {
+    id?: true
+    badge?: true
+    titlePrefix?: true
+    titleHighlight?: true
+    description?: true
+    highlightTitle?: true
+    highlightDescription?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AboutMaxAggregateInputType = {
+    id?: true
+    badge?: true
+    titlePrefix?: true
+    titleHighlight?: true
+    description?: true
+    highlightTitle?: true
+    highlightDescription?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AboutCountAggregateInputType = {
+    id?: true
+    badge?: true
+    titlePrefix?: true
+    titleHighlight?: true
+    description?: true
+    highlightTitle?: true
+    highlightDescription?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AboutAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which About to aggregate.
+     */
+    where?: AboutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Abouts to fetch.
+     */
+    orderBy?: AboutOrderByWithRelationInput | AboutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AboutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Abouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Abouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Abouts
+    **/
+    _count?: true | AboutCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AboutMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AboutMaxAggregateInputType
+  }
+
+  export type GetAboutAggregateType<T extends AboutAggregateArgs> = {
+        [P in keyof T & keyof AggregateAbout]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAbout[P]>
+      : GetScalarType<T[P], AggregateAbout[P]>
+  }
+
+
+
+
+  export type AboutGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AboutWhereInput
+    orderBy?: AboutOrderByWithAggregationInput | AboutOrderByWithAggregationInput[]
+    by: AboutScalarFieldEnum[] | AboutScalarFieldEnum
+    having?: AboutScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AboutCountAggregateInputType | true
+    _min?: AboutMinAggregateInputType
+    _max?: AboutMaxAggregateInputType
+  }
+
+  export type AboutGroupByOutputType = {
+    id: string
+    badge: string
+    titlePrefix: string
+    titleHighlight: string
+    description: string
+    highlightTitle: string
+    highlightDescription: string
+    createdAt: Date
+    updatedAt: Date
+    _count: AboutCountAggregateOutputType | null
+    _min: AboutMinAggregateOutputType | null
+    _max: AboutMaxAggregateOutputType | null
+  }
+
+  type GetAboutGroupByPayload<T extends AboutGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AboutGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AboutGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AboutGroupByOutputType[P]>
+            : GetScalarType<T[P], AboutGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AboutSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    badge?: boolean
+    titlePrefix?: boolean
+    titleHighlight?: boolean
+    description?: boolean
+    highlightTitle?: boolean
+    highlightDescription?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    stats?: boolean | About$statsArgs<ExtArgs>
+    _count?: boolean | AboutCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["about"]>
+
+  export type AboutSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    badge?: boolean
+    titlePrefix?: boolean
+    titleHighlight?: boolean
+    description?: boolean
+    highlightTitle?: boolean
+    highlightDescription?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["about"]>
+
+  export type AboutSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    badge?: boolean
+    titlePrefix?: boolean
+    titleHighlight?: boolean
+    description?: boolean
+    highlightTitle?: boolean
+    highlightDescription?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["about"]>
+
+  export type AboutSelectScalar = {
+    id?: boolean
+    badge?: boolean
+    titlePrefix?: boolean
+    titleHighlight?: boolean
+    description?: boolean
+    highlightTitle?: boolean
+    highlightDescription?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AboutOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "badge" | "titlePrefix" | "titleHighlight" | "description" | "highlightTitle" | "highlightDescription" | "createdAt" | "updatedAt", ExtArgs["result"]["about"]>
+  export type AboutInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    stats?: boolean | About$statsArgs<ExtArgs>
+    _count?: boolean | AboutCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type AboutIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type AboutIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $AboutPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "About"
+    objects: {
+      stats: Prisma.$AboutStatPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      badge: string
+      titlePrefix: string
+      titleHighlight: string
+      description: string
+      highlightTitle: string
+      highlightDescription: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["about"]>
+    composites: {}
+  }
+
+  type AboutGetPayload<S extends boolean | null | undefined | AboutDefaultArgs> = $Result.GetResult<Prisma.$AboutPayload, S>
+
+  type AboutCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AboutFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AboutCountAggregateInputType | true
+    }
+
+  export interface AboutDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['About'], meta: { name: 'About' } }
+    /**
+     * Find zero or one About that matches the filter.
+     * @param {AboutFindUniqueArgs} args - Arguments to find a About
+     * @example
+     * // Get one About
+     * const about = await prisma.about.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AboutFindUniqueArgs>(args: SelectSubset<T, AboutFindUniqueArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one About that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AboutFindUniqueOrThrowArgs} args - Arguments to find a About
+     * @example
+     * // Get one About
+     * const about = await prisma.about.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AboutFindUniqueOrThrowArgs>(args: SelectSubset<T, AboutFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first About that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutFindFirstArgs} args - Arguments to find a About
+     * @example
+     * // Get one About
+     * const about = await prisma.about.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AboutFindFirstArgs>(args?: SelectSubset<T, AboutFindFirstArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first About that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutFindFirstOrThrowArgs} args - Arguments to find a About
+     * @example
+     * // Get one About
+     * const about = await prisma.about.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AboutFindFirstOrThrowArgs>(args?: SelectSubset<T, AboutFindFirstOrThrowArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Abouts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Abouts
+     * const abouts = await prisma.about.findMany()
+     * 
+     * // Get first 10 Abouts
+     * const abouts = await prisma.about.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aboutWithIdOnly = await prisma.about.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AboutFindManyArgs>(args?: SelectSubset<T, AboutFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a About.
+     * @param {AboutCreateArgs} args - Arguments to create a About.
+     * @example
+     * // Create one About
+     * const About = await prisma.about.create({
+     *   data: {
+     *     // ... data to create a About
+     *   }
+     * })
+     * 
+     */
+    create<T extends AboutCreateArgs>(args: SelectSubset<T, AboutCreateArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Abouts.
+     * @param {AboutCreateManyArgs} args - Arguments to create many Abouts.
+     * @example
+     * // Create many Abouts
+     * const about = await prisma.about.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AboutCreateManyArgs>(args?: SelectSubset<T, AboutCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Abouts and returns the data saved in the database.
+     * @param {AboutCreateManyAndReturnArgs} args - Arguments to create many Abouts.
+     * @example
+     * // Create many Abouts
+     * const about = await prisma.about.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Abouts and only return the `id`
+     * const aboutWithIdOnly = await prisma.about.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AboutCreateManyAndReturnArgs>(args?: SelectSubset<T, AboutCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a About.
+     * @param {AboutDeleteArgs} args - Arguments to delete one About.
+     * @example
+     * // Delete one About
+     * const About = await prisma.about.delete({
+     *   where: {
+     *     // ... filter to delete one About
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AboutDeleteArgs>(args: SelectSubset<T, AboutDeleteArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one About.
+     * @param {AboutUpdateArgs} args - Arguments to update one About.
+     * @example
+     * // Update one About
+     * const about = await prisma.about.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AboutUpdateArgs>(args: SelectSubset<T, AboutUpdateArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Abouts.
+     * @param {AboutDeleteManyArgs} args - Arguments to filter Abouts to delete.
+     * @example
+     * // Delete a few Abouts
+     * const { count } = await prisma.about.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AboutDeleteManyArgs>(args?: SelectSubset<T, AboutDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Abouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Abouts
+     * const about = await prisma.about.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AboutUpdateManyArgs>(args: SelectSubset<T, AboutUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Abouts and returns the data updated in the database.
+     * @param {AboutUpdateManyAndReturnArgs} args - Arguments to update many Abouts.
+     * @example
+     * // Update many Abouts
+     * const about = await prisma.about.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Abouts and only return the `id`
+     * const aboutWithIdOnly = await prisma.about.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AboutUpdateManyAndReturnArgs>(args: SelectSubset<T, AboutUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one About.
+     * @param {AboutUpsertArgs} args - Arguments to update or create a About.
+     * @example
+     * // Update or create a About
+     * const about = await prisma.about.upsert({
+     *   create: {
+     *     // ... data to create a About
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the About we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AboutUpsertArgs>(args: SelectSubset<T, AboutUpsertArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Abouts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutCountArgs} args - Arguments to filter Abouts to count.
+     * @example
+     * // Count the number of Abouts
+     * const count = await prisma.about.count({
+     *   where: {
+     *     // ... the filter for the Abouts we want to count
+     *   }
+     * })
+    **/
+    count<T extends AboutCountArgs>(
+      args?: Subset<T, AboutCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AboutCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a About.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AboutAggregateArgs>(args: Subset<T, AboutAggregateArgs>): Prisma.PrismaPromise<GetAboutAggregateType<T>>
+
+    /**
+     * Group by About.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AboutGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AboutGroupByArgs['orderBy'] }
+        : { orderBy?: AboutGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AboutGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAboutGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the About model
+   */
+  readonly fields: AboutFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for About.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AboutClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    stats<T extends About$statsArgs<ExtArgs> = {}>(args?: Subset<T, About$statsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the About model
+   */
+  interface AboutFieldRefs {
+    readonly id: FieldRef<"About", 'String'>
+    readonly badge: FieldRef<"About", 'String'>
+    readonly titlePrefix: FieldRef<"About", 'String'>
+    readonly titleHighlight: FieldRef<"About", 'String'>
+    readonly description: FieldRef<"About", 'String'>
+    readonly highlightTitle: FieldRef<"About", 'String'>
+    readonly highlightDescription: FieldRef<"About", 'String'>
+    readonly createdAt: FieldRef<"About", 'DateTime'>
+    readonly updatedAt: FieldRef<"About", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * About findUnique
+   */
+  export type AboutFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * Filter, which About to fetch.
+     */
+    where: AboutWhereUniqueInput
+  }
+
+  /**
+   * About findUniqueOrThrow
+   */
+  export type AboutFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * Filter, which About to fetch.
+     */
+    where: AboutWhereUniqueInput
+  }
+
+  /**
+   * About findFirst
+   */
+  export type AboutFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * Filter, which About to fetch.
+     */
+    where?: AboutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Abouts to fetch.
+     */
+    orderBy?: AboutOrderByWithRelationInput | AboutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Abouts.
+     */
+    cursor?: AboutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Abouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Abouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Abouts.
+     */
+    distinct?: AboutScalarFieldEnum | AboutScalarFieldEnum[]
+  }
+
+  /**
+   * About findFirstOrThrow
+   */
+  export type AboutFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * Filter, which About to fetch.
+     */
+    where?: AboutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Abouts to fetch.
+     */
+    orderBy?: AboutOrderByWithRelationInput | AboutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Abouts.
+     */
+    cursor?: AboutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Abouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Abouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Abouts.
+     */
+    distinct?: AboutScalarFieldEnum | AboutScalarFieldEnum[]
+  }
+
+  /**
+   * About findMany
+   */
+  export type AboutFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * Filter, which Abouts to fetch.
+     */
+    where?: AboutWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Abouts to fetch.
+     */
+    orderBy?: AboutOrderByWithRelationInput | AboutOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Abouts.
+     */
+    cursor?: AboutWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Abouts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Abouts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Abouts.
+     */
+    distinct?: AboutScalarFieldEnum | AboutScalarFieldEnum[]
+  }
+
+  /**
+   * About create
+   */
+  export type AboutCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * The data needed to create a About.
+     */
+    data: XOR<AboutCreateInput, AboutUncheckedCreateInput>
+  }
+
+  /**
+   * About createMany
+   */
+  export type AboutCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Abouts.
+     */
+    data: AboutCreateManyInput | AboutCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * About createManyAndReturn
+   */
+  export type AboutCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * The data used to create many Abouts.
+     */
+    data: AboutCreateManyInput | AboutCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * About update
+   */
+  export type AboutUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * The data needed to update a About.
+     */
+    data: XOR<AboutUpdateInput, AboutUncheckedUpdateInput>
+    /**
+     * Choose, which About to update.
+     */
+    where: AboutWhereUniqueInput
+  }
+
+  /**
+   * About updateMany
+   */
+  export type AboutUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Abouts.
+     */
+    data: XOR<AboutUpdateManyMutationInput, AboutUncheckedUpdateManyInput>
+    /**
+     * Filter which Abouts to update
+     */
+    where?: AboutWhereInput
+    /**
+     * Limit how many Abouts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * About updateManyAndReturn
+   */
+  export type AboutUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * The data used to update Abouts.
+     */
+    data: XOR<AboutUpdateManyMutationInput, AboutUncheckedUpdateManyInput>
+    /**
+     * Filter which Abouts to update
+     */
+    where?: AboutWhereInput
+    /**
+     * Limit how many Abouts to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * About upsert
+   */
+  export type AboutUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * The filter to search for the About to update in case it exists.
+     */
+    where: AboutWhereUniqueInput
+    /**
+     * In case the About found by the `where` argument doesn't exist, create a new About with this data.
+     */
+    create: XOR<AboutCreateInput, AboutUncheckedCreateInput>
+    /**
+     * In case the About was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AboutUpdateInput, AboutUncheckedUpdateInput>
+  }
+
+  /**
+   * About delete
+   */
+  export type AboutDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+    /**
+     * Filter which About to delete.
+     */
+    where: AboutWhereUniqueInput
+  }
+
+  /**
+   * About deleteMany
+   */
+  export type AboutDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Abouts to delete
+     */
+    where?: AboutWhereInput
+    /**
+     * Limit how many Abouts to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * About.stats
+   */
+  export type About$statsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    where?: AboutStatWhereInput
+    orderBy?: AboutStatOrderByWithRelationInput | AboutStatOrderByWithRelationInput[]
+    cursor?: AboutStatWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AboutStatScalarFieldEnum | AboutStatScalarFieldEnum[]
+  }
+
+  /**
+   * About without action
+   */
+  export type AboutDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the About
+     */
+    select?: AboutSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the About
+     */
+    omit?: AboutOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AboutStat
+   */
+
+  export type AggregateAboutStat = {
+    _count: AboutStatCountAggregateOutputType | null
+    _avg: AboutStatAvgAggregateOutputType | null
+    _sum: AboutStatSumAggregateOutputType | null
+    _min: AboutStatMinAggregateOutputType | null
+    _max: AboutStatMaxAggregateOutputType | null
+  }
+
+  export type AboutStatAvgAggregateOutputType = {
+    order: number | null
+  }
+
+  export type AboutStatSumAggregateOutputType = {
+    order: number | null
+  }
+
+  export type AboutStatMinAggregateOutputType = {
+    id: string | null
+    aboutId: string | null
+    icon: string | null
+    value: string | null
+    label: string | null
+    description: string | null
+    order: number | null
+  }
+
+  export type AboutStatMaxAggregateOutputType = {
+    id: string | null
+    aboutId: string | null
+    icon: string | null
+    value: string | null
+    label: string | null
+    description: string | null
+    order: number | null
+  }
+
+  export type AboutStatCountAggregateOutputType = {
+    id: number
+    aboutId: number
+    icon: number
+    value: number
+    label: number
+    description: number
+    order: number
+    _all: number
+  }
+
+
+  export type AboutStatAvgAggregateInputType = {
+    order?: true
+  }
+
+  export type AboutStatSumAggregateInputType = {
+    order?: true
+  }
+
+  export type AboutStatMinAggregateInputType = {
+    id?: true
+    aboutId?: true
+    icon?: true
+    value?: true
+    label?: true
+    description?: true
+    order?: true
+  }
+
+  export type AboutStatMaxAggregateInputType = {
+    id?: true
+    aboutId?: true
+    icon?: true
+    value?: true
+    label?: true
+    description?: true
+    order?: true
+  }
+
+  export type AboutStatCountAggregateInputType = {
+    id?: true
+    aboutId?: true
+    icon?: true
+    value?: true
+    label?: true
+    description?: true
+    order?: true
+    _all?: true
+  }
+
+  export type AboutStatAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AboutStat to aggregate.
+     */
+    where?: AboutStatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AboutStats to fetch.
+     */
+    orderBy?: AboutStatOrderByWithRelationInput | AboutStatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AboutStatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AboutStats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AboutStats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AboutStats
+    **/
+    _count?: true | AboutStatCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AboutStatAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AboutStatSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AboutStatMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AboutStatMaxAggregateInputType
+  }
+
+  export type GetAboutStatAggregateType<T extends AboutStatAggregateArgs> = {
+        [P in keyof T & keyof AggregateAboutStat]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAboutStat[P]>
+      : GetScalarType<T[P], AggregateAboutStat[P]>
+  }
+
+
+
+
+  export type AboutStatGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AboutStatWhereInput
+    orderBy?: AboutStatOrderByWithAggregationInput | AboutStatOrderByWithAggregationInput[]
+    by: AboutStatScalarFieldEnum[] | AboutStatScalarFieldEnum
+    having?: AboutStatScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AboutStatCountAggregateInputType | true
+    _avg?: AboutStatAvgAggregateInputType
+    _sum?: AboutStatSumAggregateInputType
+    _min?: AboutStatMinAggregateInputType
+    _max?: AboutStatMaxAggregateInputType
+  }
+
+  export type AboutStatGroupByOutputType = {
+    id: string
+    aboutId: string
+    icon: string
+    value: string
+    label: string
+    description: string
+    order: number
+    _count: AboutStatCountAggregateOutputType | null
+    _avg: AboutStatAvgAggregateOutputType | null
+    _sum: AboutStatSumAggregateOutputType | null
+    _min: AboutStatMinAggregateOutputType | null
+    _max: AboutStatMaxAggregateOutputType | null
+  }
+
+  type GetAboutStatGroupByPayload<T extends AboutStatGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AboutStatGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AboutStatGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AboutStatGroupByOutputType[P]>
+            : GetScalarType<T[P], AboutStatGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AboutStatSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    aboutId?: boolean
+    icon?: boolean
+    value?: boolean
+    label?: boolean
+    description?: boolean
+    order?: boolean
+    about?: boolean | AboutDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aboutStat"]>
+
+  export type AboutStatSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    aboutId?: boolean
+    icon?: boolean
+    value?: boolean
+    label?: boolean
+    description?: boolean
+    order?: boolean
+    about?: boolean | AboutDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aboutStat"]>
+
+  export type AboutStatSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    aboutId?: boolean
+    icon?: boolean
+    value?: boolean
+    label?: boolean
+    description?: boolean
+    order?: boolean
+    about?: boolean | AboutDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["aboutStat"]>
+
+  export type AboutStatSelectScalar = {
+    id?: boolean
+    aboutId?: boolean
+    icon?: boolean
+    value?: boolean
+    label?: boolean
+    description?: boolean
+    order?: boolean
+  }
+
+  export type AboutStatOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "aboutId" | "icon" | "value" | "label" | "description" | "order", ExtArgs["result"]["aboutStat"]>
+  export type AboutStatInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    about?: boolean | AboutDefaultArgs<ExtArgs>
+  }
+  export type AboutStatIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    about?: boolean | AboutDefaultArgs<ExtArgs>
+  }
+  export type AboutStatIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    about?: boolean | AboutDefaultArgs<ExtArgs>
+  }
+
+  export type $AboutStatPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AboutStat"
+    objects: {
+      about: Prisma.$AboutPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      aboutId: string
+      icon: string
+      value: string
+      label: string
+      description: string
+      order: number
+    }, ExtArgs["result"]["aboutStat"]>
+    composites: {}
+  }
+
+  type AboutStatGetPayload<S extends boolean | null | undefined | AboutStatDefaultArgs> = $Result.GetResult<Prisma.$AboutStatPayload, S>
+
+  type AboutStatCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AboutStatFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AboutStatCountAggregateInputType | true
+    }
+
+  export interface AboutStatDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AboutStat'], meta: { name: 'AboutStat' } }
+    /**
+     * Find zero or one AboutStat that matches the filter.
+     * @param {AboutStatFindUniqueArgs} args - Arguments to find a AboutStat
+     * @example
+     * // Get one AboutStat
+     * const aboutStat = await prisma.aboutStat.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AboutStatFindUniqueArgs>(args: SelectSubset<T, AboutStatFindUniqueArgs<ExtArgs>>): Prisma__AboutStatClient<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AboutStat that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AboutStatFindUniqueOrThrowArgs} args - Arguments to find a AboutStat
+     * @example
+     * // Get one AboutStat
+     * const aboutStat = await prisma.aboutStat.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AboutStatFindUniqueOrThrowArgs>(args: SelectSubset<T, AboutStatFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AboutStatClient<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AboutStat that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutStatFindFirstArgs} args - Arguments to find a AboutStat
+     * @example
+     * // Get one AboutStat
+     * const aboutStat = await prisma.aboutStat.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AboutStatFindFirstArgs>(args?: SelectSubset<T, AboutStatFindFirstArgs<ExtArgs>>): Prisma__AboutStatClient<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AboutStat that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutStatFindFirstOrThrowArgs} args - Arguments to find a AboutStat
+     * @example
+     * // Get one AboutStat
+     * const aboutStat = await prisma.aboutStat.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AboutStatFindFirstOrThrowArgs>(args?: SelectSubset<T, AboutStatFindFirstOrThrowArgs<ExtArgs>>): Prisma__AboutStatClient<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AboutStats that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutStatFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AboutStats
+     * const aboutStats = await prisma.aboutStat.findMany()
+     * 
+     * // Get first 10 AboutStats
+     * const aboutStats = await prisma.aboutStat.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const aboutStatWithIdOnly = await prisma.aboutStat.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AboutStatFindManyArgs>(args?: SelectSubset<T, AboutStatFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AboutStat.
+     * @param {AboutStatCreateArgs} args - Arguments to create a AboutStat.
+     * @example
+     * // Create one AboutStat
+     * const AboutStat = await prisma.aboutStat.create({
+     *   data: {
+     *     // ... data to create a AboutStat
+     *   }
+     * })
+     * 
+     */
+    create<T extends AboutStatCreateArgs>(args: SelectSubset<T, AboutStatCreateArgs<ExtArgs>>): Prisma__AboutStatClient<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AboutStats.
+     * @param {AboutStatCreateManyArgs} args - Arguments to create many AboutStats.
+     * @example
+     * // Create many AboutStats
+     * const aboutStat = await prisma.aboutStat.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AboutStatCreateManyArgs>(args?: SelectSubset<T, AboutStatCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AboutStats and returns the data saved in the database.
+     * @param {AboutStatCreateManyAndReturnArgs} args - Arguments to create many AboutStats.
+     * @example
+     * // Create many AboutStats
+     * const aboutStat = await prisma.aboutStat.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AboutStats and only return the `id`
+     * const aboutStatWithIdOnly = await prisma.aboutStat.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AboutStatCreateManyAndReturnArgs>(args?: SelectSubset<T, AboutStatCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AboutStat.
+     * @param {AboutStatDeleteArgs} args - Arguments to delete one AboutStat.
+     * @example
+     * // Delete one AboutStat
+     * const AboutStat = await prisma.aboutStat.delete({
+     *   where: {
+     *     // ... filter to delete one AboutStat
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AboutStatDeleteArgs>(args: SelectSubset<T, AboutStatDeleteArgs<ExtArgs>>): Prisma__AboutStatClient<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AboutStat.
+     * @param {AboutStatUpdateArgs} args - Arguments to update one AboutStat.
+     * @example
+     * // Update one AboutStat
+     * const aboutStat = await prisma.aboutStat.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AboutStatUpdateArgs>(args: SelectSubset<T, AboutStatUpdateArgs<ExtArgs>>): Prisma__AboutStatClient<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AboutStats.
+     * @param {AboutStatDeleteManyArgs} args - Arguments to filter AboutStats to delete.
+     * @example
+     * // Delete a few AboutStats
+     * const { count } = await prisma.aboutStat.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AboutStatDeleteManyArgs>(args?: SelectSubset<T, AboutStatDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AboutStats.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutStatUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AboutStats
+     * const aboutStat = await prisma.aboutStat.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AboutStatUpdateManyArgs>(args: SelectSubset<T, AboutStatUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AboutStats and returns the data updated in the database.
+     * @param {AboutStatUpdateManyAndReturnArgs} args - Arguments to update many AboutStats.
+     * @example
+     * // Update many AboutStats
+     * const aboutStat = await prisma.aboutStat.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AboutStats and only return the `id`
+     * const aboutStatWithIdOnly = await prisma.aboutStat.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AboutStatUpdateManyAndReturnArgs>(args: SelectSubset<T, AboutStatUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AboutStat.
+     * @param {AboutStatUpsertArgs} args - Arguments to update or create a AboutStat.
+     * @example
+     * // Update or create a AboutStat
+     * const aboutStat = await prisma.aboutStat.upsert({
+     *   create: {
+     *     // ... data to create a AboutStat
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AboutStat we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AboutStatUpsertArgs>(args: SelectSubset<T, AboutStatUpsertArgs<ExtArgs>>): Prisma__AboutStatClient<$Result.GetResult<Prisma.$AboutStatPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AboutStats.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutStatCountArgs} args - Arguments to filter AboutStats to count.
+     * @example
+     * // Count the number of AboutStats
+     * const count = await prisma.aboutStat.count({
+     *   where: {
+     *     // ... the filter for the AboutStats we want to count
+     *   }
+     * })
+    **/
+    count<T extends AboutStatCountArgs>(
+      args?: Subset<T, AboutStatCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AboutStatCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AboutStat.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutStatAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AboutStatAggregateArgs>(args: Subset<T, AboutStatAggregateArgs>): Prisma.PrismaPromise<GetAboutStatAggregateType<T>>
+
+    /**
+     * Group by AboutStat.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AboutStatGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AboutStatGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AboutStatGroupByArgs['orderBy'] }
+        : { orderBy?: AboutStatGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AboutStatGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAboutStatGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AboutStat model
+   */
+  readonly fields: AboutStatFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AboutStat.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AboutStatClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    about<T extends AboutDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AboutDefaultArgs<ExtArgs>>): Prisma__AboutClient<$Result.GetResult<Prisma.$AboutPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AboutStat model
+   */
+  interface AboutStatFieldRefs {
+    readonly id: FieldRef<"AboutStat", 'String'>
+    readonly aboutId: FieldRef<"AboutStat", 'String'>
+    readonly icon: FieldRef<"AboutStat", 'String'>
+    readonly value: FieldRef<"AboutStat", 'String'>
+    readonly label: FieldRef<"AboutStat", 'String'>
+    readonly description: FieldRef<"AboutStat", 'String'>
+    readonly order: FieldRef<"AboutStat", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AboutStat findUnique
+   */
+  export type AboutStatFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * Filter, which AboutStat to fetch.
+     */
+    where: AboutStatWhereUniqueInput
+  }
+
+  /**
+   * AboutStat findUniqueOrThrow
+   */
+  export type AboutStatFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * Filter, which AboutStat to fetch.
+     */
+    where: AboutStatWhereUniqueInput
+  }
+
+  /**
+   * AboutStat findFirst
+   */
+  export type AboutStatFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * Filter, which AboutStat to fetch.
+     */
+    where?: AboutStatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AboutStats to fetch.
+     */
+    orderBy?: AboutStatOrderByWithRelationInput | AboutStatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AboutStats.
+     */
+    cursor?: AboutStatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AboutStats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AboutStats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AboutStats.
+     */
+    distinct?: AboutStatScalarFieldEnum | AboutStatScalarFieldEnum[]
+  }
+
+  /**
+   * AboutStat findFirstOrThrow
+   */
+  export type AboutStatFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * Filter, which AboutStat to fetch.
+     */
+    where?: AboutStatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AboutStats to fetch.
+     */
+    orderBy?: AboutStatOrderByWithRelationInput | AboutStatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AboutStats.
+     */
+    cursor?: AboutStatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AboutStats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AboutStats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AboutStats.
+     */
+    distinct?: AboutStatScalarFieldEnum | AboutStatScalarFieldEnum[]
+  }
+
+  /**
+   * AboutStat findMany
+   */
+  export type AboutStatFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * Filter, which AboutStats to fetch.
+     */
+    where?: AboutStatWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AboutStats to fetch.
+     */
+    orderBy?: AboutStatOrderByWithRelationInput | AboutStatOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AboutStats.
+     */
+    cursor?: AboutStatWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AboutStats from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AboutStats.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AboutStats.
+     */
+    distinct?: AboutStatScalarFieldEnum | AboutStatScalarFieldEnum[]
+  }
+
+  /**
+   * AboutStat create
+   */
+  export type AboutStatCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AboutStat.
+     */
+    data: XOR<AboutStatCreateInput, AboutStatUncheckedCreateInput>
+  }
+
+  /**
+   * AboutStat createMany
+   */
+  export type AboutStatCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AboutStats.
+     */
+    data: AboutStatCreateManyInput | AboutStatCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AboutStat createManyAndReturn
+   */
+  export type AboutStatCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * The data used to create many AboutStats.
+     */
+    data: AboutStatCreateManyInput | AboutStatCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AboutStat update
+   */
+  export type AboutStatUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AboutStat.
+     */
+    data: XOR<AboutStatUpdateInput, AboutStatUncheckedUpdateInput>
+    /**
+     * Choose, which AboutStat to update.
+     */
+    where: AboutStatWhereUniqueInput
+  }
+
+  /**
+   * AboutStat updateMany
+   */
+  export type AboutStatUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AboutStats.
+     */
+    data: XOR<AboutStatUpdateManyMutationInput, AboutStatUncheckedUpdateManyInput>
+    /**
+     * Filter which AboutStats to update
+     */
+    where?: AboutStatWhereInput
+    /**
+     * Limit how many AboutStats to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AboutStat updateManyAndReturn
+   */
+  export type AboutStatUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * The data used to update AboutStats.
+     */
+    data: XOR<AboutStatUpdateManyMutationInput, AboutStatUncheckedUpdateManyInput>
+    /**
+     * Filter which AboutStats to update
+     */
+    where?: AboutStatWhereInput
+    /**
+     * Limit how many AboutStats to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AboutStat upsert
+   */
+  export type AboutStatUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AboutStat to update in case it exists.
+     */
+    where: AboutStatWhereUniqueInput
+    /**
+     * In case the AboutStat found by the `where` argument doesn't exist, create a new AboutStat with this data.
+     */
+    create: XOR<AboutStatCreateInput, AboutStatUncheckedCreateInput>
+    /**
+     * In case the AboutStat was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AboutStatUpdateInput, AboutStatUncheckedUpdateInput>
+  }
+
+  /**
+   * AboutStat delete
+   */
+  export type AboutStatDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+    /**
+     * Filter which AboutStat to delete.
+     */
+    where: AboutStatWhereUniqueInput
+  }
+
+  /**
+   * AboutStat deleteMany
+   */
+  export type AboutStatDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AboutStats to delete
+     */
+    where?: AboutStatWhereInput
+    /**
+     * Limit how many AboutStats to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AboutStat without action
+   */
+  export type AboutStatDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AboutStat
+     */
+    select?: AboutStatSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AboutStat
+     */
+    omit?: AboutStatOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AboutStatInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -15285,6 +17748,34 @@ export namespace Prisma {
   };
 
   export type ContactReplyScalarFieldEnum = (typeof ContactReplyScalarFieldEnum)[keyof typeof ContactReplyScalarFieldEnum]
+
+
+  export const AboutScalarFieldEnum: {
+    id: 'id',
+    badge: 'badge',
+    titlePrefix: 'titlePrefix',
+    titleHighlight: 'titleHighlight',
+    description: 'description',
+    highlightTitle: 'highlightTitle',
+    highlightDescription: 'highlightDescription',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AboutScalarFieldEnum = (typeof AboutScalarFieldEnum)[keyof typeof AboutScalarFieldEnum]
+
+
+  export const AboutStatScalarFieldEnum: {
+    id: 'id',
+    aboutId: 'aboutId',
+    icon: 'icon',
+    value: 'value',
+    label: 'label',
+    description: 'description',
+    order: 'order'
+  };
+
+  export type AboutStatScalarFieldEnum = (typeof AboutStatScalarFieldEnum)[keyof typeof AboutStatScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -16296,6 +18787,148 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ContactReply"> | Date | string
   }
 
+  export type AboutWhereInput = {
+    AND?: AboutWhereInput | AboutWhereInput[]
+    OR?: AboutWhereInput[]
+    NOT?: AboutWhereInput | AboutWhereInput[]
+    id?: StringFilter<"About"> | string
+    badge?: StringFilter<"About"> | string
+    titlePrefix?: StringFilter<"About"> | string
+    titleHighlight?: StringFilter<"About"> | string
+    description?: StringFilter<"About"> | string
+    highlightTitle?: StringFilter<"About"> | string
+    highlightDescription?: StringFilter<"About"> | string
+    createdAt?: DateTimeFilter<"About"> | Date | string
+    updatedAt?: DateTimeFilter<"About"> | Date | string
+    stats?: AboutStatListRelationFilter
+  }
+
+  export type AboutOrderByWithRelationInput = {
+    id?: SortOrder
+    badge?: SortOrder
+    titlePrefix?: SortOrder
+    titleHighlight?: SortOrder
+    description?: SortOrder
+    highlightTitle?: SortOrder
+    highlightDescription?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    stats?: AboutStatOrderByRelationAggregateInput
+  }
+
+  export type AboutWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AboutWhereInput | AboutWhereInput[]
+    OR?: AboutWhereInput[]
+    NOT?: AboutWhereInput | AboutWhereInput[]
+    badge?: StringFilter<"About"> | string
+    titlePrefix?: StringFilter<"About"> | string
+    titleHighlight?: StringFilter<"About"> | string
+    description?: StringFilter<"About"> | string
+    highlightTitle?: StringFilter<"About"> | string
+    highlightDescription?: StringFilter<"About"> | string
+    createdAt?: DateTimeFilter<"About"> | Date | string
+    updatedAt?: DateTimeFilter<"About"> | Date | string
+    stats?: AboutStatListRelationFilter
+  }, "id">
+
+  export type AboutOrderByWithAggregationInput = {
+    id?: SortOrder
+    badge?: SortOrder
+    titlePrefix?: SortOrder
+    titleHighlight?: SortOrder
+    description?: SortOrder
+    highlightTitle?: SortOrder
+    highlightDescription?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AboutCountOrderByAggregateInput
+    _max?: AboutMaxOrderByAggregateInput
+    _min?: AboutMinOrderByAggregateInput
+  }
+
+  export type AboutScalarWhereWithAggregatesInput = {
+    AND?: AboutScalarWhereWithAggregatesInput | AboutScalarWhereWithAggregatesInput[]
+    OR?: AboutScalarWhereWithAggregatesInput[]
+    NOT?: AboutScalarWhereWithAggregatesInput | AboutScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"About"> | string
+    badge?: StringWithAggregatesFilter<"About"> | string
+    titlePrefix?: StringWithAggregatesFilter<"About"> | string
+    titleHighlight?: StringWithAggregatesFilter<"About"> | string
+    description?: StringWithAggregatesFilter<"About"> | string
+    highlightTitle?: StringWithAggregatesFilter<"About"> | string
+    highlightDescription?: StringWithAggregatesFilter<"About"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"About"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"About"> | Date | string
+  }
+
+  export type AboutStatWhereInput = {
+    AND?: AboutStatWhereInput | AboutStatWhereInput[]
+    OR?: AboutStatWhereInput[]
+    NOT?: AboutStatWhereInput | AboutStatWhereInput[]
+    id?: StringFilter<"AboutStat"> | string
+    aboutId?: StringFilter<"AboutStat"> | string
+    icon?: StringFilter<"AboutStat"> | string
+    value?: StringFilter<"AboutStat"> | string
+    label?: StringFilter<"AboutStat"> | string
+    description?: StringFilter<"AboutStat"> | string
+    order?: IntFilter<"AboutStat"> | number
+    about?: XOR<AboutScalarRelationFilter, AboutWhereInput>
+  }
+
+  export type AboutStatOrderByWithRelationInput = {
+    id?: SortOrder
+    aboutId?: SortOrder
+    icon?: SortOrder
+    value?: SortOrder
+    label?: SortOrder
+    description?: SortOrder
+    order?: SortOrder
+    about?: AboutOrderByWithRelationInput
+  }
+
+  export type AboutStatWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AboutStatWhereInput | AboutStatWhereInput[]
+    OR?: AboutStatWhereInput[]
+    NOT?: AboutStatWhereInput | AboutStatWhereInput[]
+    aboutId?: StringFilter<"AboutStat"> | string
+    icon?: StringFilter<"AboutStat"> | string
+    value?: StringFilter<"AboutStat"> | string
+    label?: StringFilter<"AboutStat"> | string
+    description?: StringFilter<"AboutStat"> | string
+    order?: IntFilter<"AboutStat"> | number
+    about?: XOR<AboutScalarRelationFilter, AboutWhereInput>
+  }, "id">
+
+  export type AboutStatOrderByWithAggregationInput = {
+    id?: SortOrder
+    aboutId?: SortOrder
+    icon?: SortOrder
+    value?: SortOrder
+    label?: SortOrder
+    description?: SortOrder
+    order?: SortOrder
+    _count?: AboutStatCountOrderByAggregateInput
+    _avg?: AboutStatAvgOrderByAggregateInput
+    _max?: AboutStatMaxOrderByAggregateInput
+    _min?: AboutStatMinOrderByAggregateInput
+    _sum?: AboutStatSumOrderByAggregateInput
+  }
+
+  export type AboutStatScalarWhereWithAggregatesInput = {
+    AND?: AboutStatScalarWhereWithAggregatesInput | AboutStatScalarWhereWithAggregatesInput[]
+    OR?: AboutStatScalarWhereWithAggregatesInput[]
+    NOT?: AboutStatScalarWhereWithAggregatesInput | AboutStatScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AboutStat"> | string
+    aboutId?: StringWithAggregatesFilter<"AboutStat"> | string
+    icon?: StringWithAggregatesFilter<"AboutStat"> | string
+    value?: StringWithAggregatesFilter<"AboutStat"> | string
+    label?: StringWithAggregatesFilter<"AboutStat"> | string
+    description?: StringWithAggregatesFilter<"AboutStat"> | string
+    order?: IntWithAggregatesFilter<"AboutStat"> | number
+  }
+
   export type UserCreateInput = {
     id: string
     name: string
@@ -17243,6 +19876,163 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AboutCreateInput = {
+    id?: string
+    badge?: string
+    titlePrefix: string
+    titleHighlight: string
+    description: string
+    highlightTitle: string
+    highlightDescription: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stats?: AboutStatCreateNestedManyWithoutAboutInput
+  }
+
+  export type AboutUncheckedCreateInput = {
+    id?: string
+    badge?: string
+    titlePrefix: string
+    titleHighlight: string
+    description: string
+    highlightTitle: string
+    highlightDescription: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stats?: AboutStatUncheckedCreateNestedManyWithoutAboutInput
+  }
+
+  export type AboutUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    badge?: StringFieldUpdateOperationsInput | string
+    titlePrefix?: StringFieldUpdateOperationsInput | string
+    titleHighlight?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    highlightTitle?: StringFieldUpdateOperationsInput | string
+    highlightDescription?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stats?: AboutStatUpdateManyWithoutAboutNestedInput
+  }
+
+  export type AboutUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    badge?: StringFieldUpdateOperationsInput | string
+    titlePrefix?: StringFieldUpdateOperationsInput | string
+    titleHighlight?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    highlightTitle?: StringFieldUpdateOperationsInput | string
+    highlightDescription?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stats?: AboutStatUncheckedUpdateManyWithoutAboutNestedInput
+  }
+
+  export type AboutCreateManyInput = {
+    id?: string
+    badge?: string
+    titlePrefix: string
+    titleHighlight: string
+    description: string
+    highlightTitle: string
+    highlightDescription: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AboutUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    badge?: StringFieldUpdateOperationsInput | string
+    titlePrefix?: StringFieldUpdateOperationsInput | string
+    titleHighlight?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    highlightTitle?: StringFieldUpdateOperationsInput | string
+    highlightDescription?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AboutUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    badge?: StringFieldUpdateOperationsInput | string
+    titlePrefix?: StringFieldUpdateOperationsInput | string
+    titleHighlight?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    highlightTitle?: StringFieldUpdateOperationsInput | string
+    highlightDescription?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AboutStatCreateInput = {
+    id?: string
+    icon?: string
+    value: string
+    label: string
+    description: string
+    order?: number
+    about: AboutCreateNestedOneWithoutStatsInput
+  }
+
+  export type AboutStatUncheckedCreateInput = {
+    id?: string
+    aboutId: string
+    icon?: string
+    value: string
+    label: string
+    description: string
+    order?: number
+  }
+
+  export type AboutStatUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+    about?: AboutUpdateOneRequiredWithoutStatsNestedInput
+  }
+
+  export type AboutStatUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    aboutId?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type AboutStatCreateManyInput = {
+    id?: string
+    aboutId: string
+    icon?: string
+    value: string
+    label: string
+    description: string
+    order?: number
+  }
+
+  export type AboutStatUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type AboutStatUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    aboutId?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -17985,6 +20775,95 @@ export namespace Prisma {
     _max?: NestedEnumContactReplyChannelFilter<$PrismaModel>
   }
 
+  export type AboutStatListRelationFilter = {
+    every?: AboutStatWhereInput
+    some?: AboutStatWhereInput
+    none?: AboutStatWhereInput
+  }
+
+  export type AboutStatOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AboutCountOrderByAggregateInput = {
+    id?: SortOrder
+    badge?: SortOrder
+    titlePrefix?: SortOrder
+    titleHighlight?: SortOrder
+    description?: SortOrder
+    highlightTitle?: SortOrder
+    highlightDescription?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AboutMaxOrderByAggregateInput = {
+    id?: SortOrder
+    badge?: SortOrder
+    titlePrefix?: SortOrder
+    titleHighlight?: SortOrder
+    description?: SortOrder
+    highlightTitle?: SortOrder
+    highlightDescription?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AboutMinOrderByAggregateInput = {
+    id?: SortOrder
+    badge?: SortOrder
+    titlePrefix?: SortOrder
+    titleHighlight?: SortOrder
+    description?: SortOrder
+    highlightTitle?: SortOrder
+    highlightDescription?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AboutScalarRelationFilter = {
+    is?: AboutWhereInput
+    isNot?: AboutWhereInput
+  }
+
+  export type AboutStatCountOrderByAggregateInput = {
+    id?: SortOrder
+    aboutId?: SortOrder
+    icon?: SortOrder
+    value?: SortOrder
+    label?: SortOrder
+    description?: SortOrder
+    order?: SortOrder
+  }
+
+  export type AboutStatAvgOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
+  export type AboutStatMaxOrderByAggregateInput = {
+    id?: SortOrder
+    aboutId?: SortOrder
+    icon?: SortOrder
+    value?: SortOrder
+    label?: SortOrder
+    description?: SortOrder
+    order?: SortOrder
+  }
+
+  export type AboutStatMinOrderByAggregateInput = {
+    id?: SortOrder
+    aboutId?: SortOrder
+    icon?: SortOrder
+    value?: SortOrder
+    label?: SortOrder
+    description?: SortOrder
+    order?: SortOrder
+  }
+
+  export type AboutStatSumOrderByAggregateInput = {
+    order?: SortOrder
+  }
+
   export type SessionCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -18217,6 +21096,62 @@ export namespace Prisma {
     upsert?: ContactMessageUpsertWithoutRepliesInput
     connect?: ContactMessageWhereUniqueInput
     update?: XOR<XOR<ContactMessageUpdateToOneWithWhereWithoutRepliesInput, ContactMessageUpdateWithoutRepliesInput>, ContactMessageUncheckedUpdateWithoutRepliesInput>
+  }
+
+  export type AboutStatCreateNestedManyWithoutAboutInput = {
+    create?: XOR<AboutStatCreateWithoutAboutInput, AboutStatUncheckedCreateWithoutAboutInput> | AboutStatCreateWithoutAboutInput[] | AboutStatUncheckedCreateWithoutAboutInput[]
+    connectOrCreate?: AboutStatCreateOrConnectWithoutAboutInput | AboutStatCreateOrConnectWithoutAboutInput[]
+    createMany?: AboutStatCreateManyAboutInputEnvelope
+    connect?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+  }
+
+  export type AboutStatUncheckedCreateNestedManyWithoutAboutInput = {
+    create?: XOR<AboutStatCreateWithoutAboutInput, AboutStatUncheckedCreateWithoutAboutInput> | AboutStatCreateWithoutAboutInput[] | AboutStatUncheckedCreateWithoutAboutInput[]
+    connectOrCreate?: AboutStatCreateOrConnectWithoutAboutInput | AboutStatCreateOrConnectWithoutAboutInput[]
+    createMany?: AboutStatCreateManyAboutInputEnvelope
+    connect?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+  }
+
+  export type AboutStatUpdateManyWithoutAboutNestedInput = {
+    create?: XOR<AboutStatCreateWithoutAboutInput, AboutStatUncheckedCreateWithoutAboutInput> | AboutStatCreateWithoutAboutInput[] | AboutStatUncheckedCreateWithoutAboutInput[]
+    connectOrCreate?: AboutStatCreateOrConnectWithoutAboutInput | AboutStatCreateOrConnectWithoutAboutInput[]
+    upsert?: AboutStatUpsertWithWhereUniqueWithoutAboutInput | AboutStatUpsertWithWhereUniqueWithoutAboutInput[]
+    createMany?: AboutStatCreateManyAboutInputEnvelope
+    set?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+    disconnect?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+    delete?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+    connect?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+    update?: AboutStatUpdateWithWhereUniqueWithoutAboutInput | AboutStatUpdateWithWhereUniqueWithoutAboutInput[]
+    updateMany?: AboutStatUpdateManyWithWhereWithoutAboutInput | AboutStatUpdateManyWithWhereWithoutAboutInput[]
+    deleteMany?: AboutStatScalarWhereInput | AboutStatScalarWhereInput[]
+  }
+
+  export type AboutStatUncheckedUpdateManyWithoutAboutNestedInput = {
+    create?: XOR<AboutStatCreateWithoutAboutInput, AboutStatUncheckedCreateWithoutAboutInput> | AboutStatCreateWithoutAboutInput[] | AboutStatUncheckedCreateWithoutAboutInput[]
+    connectOrCreate?: AboutStatCreateOrConnectWithoutAboutInput | AboutStatCreateOrConnectWithoutAboutInput[]
+    upsert?: AboutStatUpsertWithWhereUniqueWithoutAboutInput | AboutStatUpsertWithWhereUniqueWithoutAboutInput[]
+    createMany?: AboutStatCreateManyAboutInputEnvelope
+    set?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+    disconnect?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+    delete?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+    connect?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+    update?: AboutStatUpdateWithWhereUniqueWithoutAboutInput | AboutStatUpdateWithWhereUniqueWithoutAboutInput[]
+    updateMany?: AboutStatUpdateManyWithWhereWithoutAboutInput | AboutStatUpdateManyWithWhereWithoutAboutInput[]
+    deleteMany?: AboutStatScalarWhereInput | AboutStatScalarWhereInput[]
+  }
+
+  export type AboutCreateNestedOneWithoutStatsInput = {
+    create?: XOR<AboutCreateWithoutStatsInput, AboutUncheckedCreateWithoutStatsInput>
+    connectOrCreate?: AboutCreateOrConnectWithoutStatsInput
+    connect?: AboutWhereUniqueInput
+  }
+
+  export type AboutUpdateOneRequiredWithoutStatsNestedInput = {
+    create?: XOR<AboutCreateWithoutStatsInput, AboutUncheckedCreateWithoutStatsInput>
+    connectOrCreate?: AboutCreateOrConnectWithoutStatsInput
+    upsert?: AboutUpsertWithoutStatsInput
+    connect?: AboutWhereUniqueInput
+    update?: XOR<XOR<AboutUpdateToOneWithWhereWithoutStatsInput, AboutUpdateWithoutStatsInput>, AboutUncheckedUpdateWithoutStatsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -18870,6 +21805,127 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type AboutStatCreateWithoutAboutInput = {
+    id?: string
+    icon?: string
+    value: string
+    label: string
+    description: string
+    order?: number
+  }
+
+  export type AboutStatUncheckedCreateWithoutAboutInput = {
+    id?: string
+    icon?: string
+    value: string
+    label: string
+    description: string
+    order?: number
+  }
+
+  export type AboutStatCreateOrConnectWithoutAboutInput = {
+    where: AboutStatWhereUniqueInput
+    create: XOR<AboutStatCreateWithoutAboutInput, AboutStatUncheckedCreateWithoutAboutInput>
+  }
+
+  export type AboutStatCreateManyAboutInputEnvelope = {
+    data: AboutStatCreateManyAboutInput | AboutStatCreateManyAboutInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AboutStatUpsertWithWhereUniqueWithoutAboutInput = {
+    where: AboutStatWhereUniqueInput
+    update: XOR<AboutStatUpdateWithoutAboutInput, AboutStatUncheckedUpdateWithoutAboutInput>
+    create: XOR<AboutStatCreateWithoutAboutInput, AboutStatUncheckedCreateWithoutAboutInput>
+  }
+
+  export type AboutStatUpdateWithWhereUniqueWithoutAboutInput = {
+    where: AboutStatWhereUniqueInput
+    data: XOR<AboutStatUpdateWithoutAboutInput, AboutStatUncheckedUpdateWithoutAboutInput>
+  }
+
+  export type AboutStatUpdateManyWithWhereWithoutAboutInput = {
+    where: AboutStatScalarWhereInput
+    data: XOR<AboutStatUpdateManyMutationInput, AboutStatUncheckedUpdateManyWithoutAboutInput>
+  }
+
+  export type AboutStatScalarWhereInput = {
+    AND?: AboutStatScalarWhereInput | AboutStatScalarWhereInput[]
+    OR?: AboutStatScalarWhereInput[]
+    NOT?: AboutStatScalarWhereInput | AboutStatScalarWhereInput[]
+    id?: StringFilter<"AboutStat"> | string
+    aboutId?: StringFilter<"AboutStat"> | string
+    icon?: StringFilter<"AboutStat"> | string
+    value?: StringFilter<"AboutStat"> | string
+    label?: StringFilter<"AboutStat"> | string
+    description?: StringFilter<"AboutStat"> | string
+    order?: IntFilter<"AboutStat"> | number
+  }
+
+  export type AboutCreateWithoutStatsInput = {
+    id?: string
+    badge?: string
+    titlePrefix: string
+    titleHighlight: string
+    description: string
+    highlightTitle: string
+    highlightDescription: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AboutUncheckedCreateWithoutStatsInput = {
+    id?: string
+    badge?: string
+    titlePrefix: string
+    titleHighlight: string
+    description: string
+    highlightTitle: string
+    highlightDescription: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AboutCreateOrConnectWithoutStatsInput = {
+    where: AboutWhereUniqueInput
+    create: XOR<AboutCreateWithoutStatsInput, AboutUncheckedCreateWithoutStatsInput>
+  }
+
+  export type AboutUpsertWithoutStatsInput = {
+    update: XOR<AboutUpdateWithoutStatsInput, AboutUncheckedUpdateWithoutStatsInput>
+    create: XOR<AboutCreateWithoutStatsInput, AboutUncheckedCreateWithoutStatsInput>
+    where?: AboutWhereInput
+  }
+
+  export type AboutUpdateToOneWithWhereWithoutStatsInput = {
+    where?: AboutWhereInput
+    data: XOR<AboutUpdateWithoutStatsInput, AboutUncheckedUpdateWithoutStatsInput>
+  }
+
+  export type AboutUpdateWithoutStatsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    badge?: StringFieldUpdateOperationsInput | string
+    titlePrefix?: StringFieldUpdateOperationsInput | string
+    titleHighlight?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    highlightTitle?: StringFieldUpdateOperationsInput | string
+    highlightDescription?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AboutUncheckedUpdateWithoutStatsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    badge?: StringFieldUpdateOperationsInput | string
+    titlePrefix?: StringFieldUpdateOperationsInput | string
+    titleHighlight?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    highlightTitle?: StringFieldUpdateOperationsInput | string
+    highlightDescription?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SessionCreateManyUserInput = {
     id: string
     expiresAt: Date | string
@@ -19004,6 +22060,42 @@ export namespace Prisma {
     gmailMessageId?: NullableStringFieldUpdateOperationsInput | string | null
     gmailRfcMessageId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AboutStatCreateManyAboutInput = {
+    id?: string
+    icon?: string
+    value: string
+    label: string
+    description: string
+    order?: number
+  }
+
+  export type AboutStatUpdateWithoutAboutInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type AboutStatUncheckedUpdateWithoutAboutInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type AboutStatUncheckedUpdateManyWithoutAboutInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    icon?: StringFieldUpdateOperationsInput | string
+    value?: StringFieldUpdateOperationsInput | string
+    label?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    order?: IntFieldUpdateOperationsInput | number
   }
 
 
