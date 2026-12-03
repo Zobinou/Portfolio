@@ -35,9 +35,7 @@ export async function GET() {
                 select: {
                     id: true,
                     titre: true,
-                    slug: true,
                     description: true,
-                    numero: true,
                     technologies: true,
                     featured: true,
                 },

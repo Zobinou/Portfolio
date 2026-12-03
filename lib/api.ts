@@ -6,7 +6,6 @@ async function fetcher<T>(path: string, revalidate = 60): Promise<T> {
     return res.json()
 }
 
-// ---------- Types renvoyés par l'API ----------
 export interface ApiProject {
     id: string
     slug: string

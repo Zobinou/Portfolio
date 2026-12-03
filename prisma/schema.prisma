@@ -58,22 +58,21 @@ model Verification {
 }
 
 model Project {
-  id                String          @id @default(cuid())
-  slug              String          @unique
-  numero            String
-  titre             String
-  description       String
-  descriptionLongue String
-  image             String
-  lien              String
-  typeProjet        ProjectType     @default(PERSONNEL)
-  typeApplication   ApplicationType @default(WEB)
-  technologies      String[]        @default([])
-  drivePhotos       String[]        @default([])
-  featured          Boolean         @default(false)
-  order             Int             @default(0)
-  createdAt         DateTime        @default(now())
-  updatedAt         DateTime        @updatedAt
+  id              String          @id @default(cuid())
+  titre           String
+  description     String          @db.Text
+  lien            String?
+  lienCodeSource  String?
+  typeProjet      ProjectType     @default(PERSONNEL)
+  typeApplication ApplicationType @default(WEB)
+  technologies    String[]        @default([])
+  drivePhotos     String[]        @default([])
+  featured        Boolean         @default(false)
+  published       Boolean         @default(false)
+  likes           Int             @default(0)
+  order           Int             @default(0)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
 }
 
 model Skill {

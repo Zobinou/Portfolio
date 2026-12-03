@@ -1,4 +1,7 @@
+
 "use client";
+
+import { useEffect, useState } from "react";
 
 import {
   Sparkles,
@@ -6,19 +9,126 @@ import {
   HeartHandshake,
   ArrowUpRight,
 } from "lucide-react";
-import { qualities as staticQualities } from "@/data/qualities";
+
 import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/animations/StaggerGroup";
+
 import FadeIn from "@/components/animations/FadeIn";
 
-export default function Qualities({
-  qualities,
-}: {
-  qualities?: string[];
-}) {
-  const data = qualities?.length ? qualities : staticQualities;
+interface QualityItem {
+  id?: string;
+  name?: string;
+  title?: string;
+  label?: string;
+  quality?: string;
+  text?: string;
+  order?: number;
+}
+
+function getQualityText(item: unknown): string | null {
+  if (typeof item === "string") {
+    return item.trim() || null;
+  }
+
+  if (typeof item !== "object" || item === null) {
+    return null;
+  }
+
+  const quality = item as QualityItem;
+
+  const value =
+    quality.name ??
+    quality.title ??
+    quality.label ??
+    quality.quality ??
+    quality.text;
+
+  return typeof value === "string" ? value.trim() || null : null;
+}
+
+function QualitiesLoading() {
+  return (
+    <div className="mt-14 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-5">
+      {Array.from({ length: 8 }, (_, index) => (
+        <div
+          key={`quality-skeleton-${index}`}
+          className="min-h-36.25 animate-pulse rounded-3xl border border-border/70 bg-bg-card/90 p-5 sm:p-6"
+        >
+          <div className="flex items-center justify-between">
+            <div className="h-11 w-11 rounded-2xl bg-text-secondary/10" />
+            <div className="h-4 w-8 rounded-lg bg-text-secondary/10" />
+          </div>
+
+          <div className="mt-7 h-5 w-3/4 rounded-lg bg-text-secondary/10" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Qualities() {
+  const [qualities, setQualities] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchQualities() {
+      try {
+        const response = await fetch("/api/qualities", {
+          method: "GET",
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Erreur API Qualities : ${response.status} ${response.statusText}`
+          );
+        }
+
+        const result: unknown = await response.json();
+
+        if (!Array.isArray(result)) {
+          throw new Error(
+            "La réponse de l'API des qualités est invalide."
+          );
+        }
+
+        const normalizedQualities = result
+          .map(getQualityText)
+          .filter((quality): quality is string => quality !== null);
+
+        setQualities(normalizedQualities);
+        setHasError(false);
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+
+        console.error(
+          "[Qualities] Erreur de récupération des qualités :",
+          error
+        );
+
+        setQualities([]);
+        setHasError(true);
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    void fetchQualities();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   return (
     <section
@@ -58,14 +168,41 @@ export default function Qualities({
               contribuent à ma manière de travailler, de collaborer et
               d&apos;aborder chaque nouveau défi.
             </p>
+
+            {!isLoading && !hasError && (
+              <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-border/70 bg-bg-card/80 px-4 py-2 shadow-sm">
+                <HeartHandshake className="h-4 w-4 text-primary" />
+
+                <span className="text-xs font-semibold text-text-secondary">
+                  {qualities.length} qualités présentées
+                </span>
+
+                <Sparkles className="h-3.5 w-3.5 text-primary" />
+              </div>
+            )}
           </div>
         </FadeIn>
 
-        {data.length > 0 ? (
+        {isLoading ? (
+          <QualitiesLoading />
+        ) : hasError ? (
+          <div className="mt-14 rounded-3xl border border-red-500/20 bg-bg-card p-10 text-center">
+            <HeartHandshake className="mx-auto h-10 w-10 text-red-500/70" />
+
+            <h3 className="mt-4 font-display text-lg font-bold text-text-primary">
+              Impossible de charger les qualités
+            </h3>
+
+            <p className="mt-2 text-sm text-text-secondary">
+              Une erreur est survenue lors de la récupération des données.
+              Veuillez réessayer ultérieurement.
+            </p>
+          </div>
+        ) : qualities.length > 0 ? (
           <StaggerGroup className="mt-14 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-5">
-            {data.map((quality, index) => (
+            {qualities.map((quality, index) => (
               <StaggerItem key={`${quality}-${index}`}>
-                <article className="group relative flex min-h-36.25 h-full flex-col justify-between overflow-hidden rounded-3xl border border-border/70 bg-bg-card/90 p-5 shadow-sm backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 sm:p-6">
+                <article className="group relative flex h-full min-h-36.25 flex-col justify-between overflow-hidden rounded-3xl border border-border/70 bg-bg-card/90 p-5 shadow-sm backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 sm:p-6">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary/5 blur-3xl transition-colors duration-500 group-hover:bg-primary/15"

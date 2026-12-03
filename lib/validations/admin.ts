@@ -21,19 +21,25 @@ export const APPLICATION_TYPES = [
 ] as const;
 
 export const projectSchema = z.object({
-    slug: z.string().min(2),
-    numero: z.string(),
-    titre: z.string().min(1),
-    description: z.string().min(1),
-    descriptionLongue: z.string().min(1),
-    image: z.string().url(),
-    lien: z.string().url(),
+    titre: z.string().min(1, "Le titre est requis").max(100),
+    description: z
+        .string()
+        .min(10, "La description doit contenir au moins 10 caractères")
+        .max(5000),
+    lien: z.string().url("Lien invalide").or(z.literal("")).optional(),
+    lienCodeSource: z
+        .string()
+        .url("Lien du code source invalide")
+        .min(1, "Le lien du code source est requis"),
     typeProjet: z.enum(PROJECT_TYPES),
     typeApplication: z.enum(APPLICATION_TYPES),
-    technologies: z.array(z.string().trim().min(1)),
-    drivePhotos: z.array(z.string().url()).default([]),
-    featured: z.boolean().optional(),
-    order: z.number().int().optional(),
+    technologies: z.array(z.string()).min(1, "Au moins une technologie est requise"),
+    drivePhotos: z
+        .array(z.string().url("URL d'image invalide"))
+        .default([]),
+    featured: z.boolean().default(false),
+    published: z.boolean().default(false),
+    likes: z.number().int().min(0).default(0),
 });
 
 export const skillSchema = z.object({

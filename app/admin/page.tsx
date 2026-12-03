@@ -43,11 +43,9 @@ interface DashboardData {
     recentProjects: {
         id: string;
         titre: string;
-        slug: string;
         description: string;
-        numero: string;
         technologies: string[];
-        featured: boolean | null;
+        featured: boolean;
     }[];
 }
 
@@ -523,7 +521,7 @@ export default function AdminDashboard() {
 
                     {data.recentProjects.length > 0 ? (
                         <div className="divide-y divide-border">
-                            {data.recentProjects.map((project) => (
+                            {data.recentProjects.map((project, index) => (
                                 <Link
                                     key={project.id}
                                     href={`/admin/projects/${project.id}`}
@@ -531,7 +529,7 @@ export default function AdminDashboard() {
                                 >
                                     <div className="flex min-w-0 items-center gap-3">
                                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xs font-bold text-primary">
-                                            {project.numero || "PR"}
+                                            {`PR${String(index + 1).padStart(2, "0")}`}
                                         </div>
 
                                         <div className="min-w-0">
@@ -539,7 +537,7 @@ export default function AdminDashboard() {
                                                 {project.titre}
                                             </p>
                                             <p className="mt-1 truncate text-xs text-text-muted">
-                                                /{project.slug}
+                                                {project.description}
                                             </p>
                                         </div>
                                     </div>

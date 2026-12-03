@@ -168,18 +168,17 @@ exports.Prisma.VerificationScalarFieldEnum = {
 
 exports.Prisma.ProjectScalarFieldEnum = {
   id: 'id',
-  slug: 'slug',
-  numero: 'numero',
   titre: 'titre',
   description: 'description',
-  descriptionLongue: 'descriptionLongue',
-  image: 'image',
   lien: 'lien',
+  lienCodeSource: 'lienCodeSource',
   typeProjet: 'typeProjet',
   typeApplication: 'typeApplication',
   technologies: 'technologies',
   drivePhotos: 'drivePhotos',
   featured: 'featured',
+  published: 'published',
+  likes: 'likes',
   order: 'order',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   Mail,
@@ -8,14 +9,15 @@ import {
   User,
   ArrowUpRight,
   Sparkles,
-  MessageCircle
+  MessageCircle,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+
 import FadeIn from "@/components/animations/FadeIn";
-import { testimonialsData as staticTestimonials } from "@/data/testimonials";
 import ContactForm from "./ContactForm";
 
 export interface TestimonialItem {
+  id?: string;
   quote: string;
   name: string;
   poste: string;
@@ -49,12 +51,59 @@ const contactLinks = [
   },
 ];
 
-export default function Contact({
-  testimonials,
-}: {
-  testimonials?: TestimonialItem[];
-}) {
-  const data = testimonials?.length ? testimonials : staticTestimonials;
+export default function Contact() {
+  const [testimonials, setTestimonials] = useState<TestimonialItem[]>([]);
+  const [isLoadingTestimonials, setIsLoadingTestimonials] = useState(true);
+
+  // Récupération des témoignages depuis l'API
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchTestimonials() {
+      try {
+        const response = await fetch("/api/testimonials", {
+          method: "GET",
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error(
+            `Erreur API testimonials : ${response.status} ${response.statusText}`
+          );
+        }
+
+        const result: unknown = await response.json();
+
+        if (!Array.isArray(result)) {
+          throw new Error("La réponse de l'API testimonials est invalide.");
+        }
+
+        setTestimonials(result as TestimonialItem[]);
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+
+        console.error(
+          "[Contact] Erreur de récupération des témoignages :",
+          error
+        );
+
+        setTestimonials([]);
+      } finally {
+        if (!controller.signal.aborted) {
+          setIsLoadingTestimonials(false);
+        }
+      }
+    }
+
+    void fetchTestimonials();
+
+    return () => {
+      controller.abort();
+    };
+  }, []);
 
   return (
     <section
@@ -72,7 +121,6 @@ export default function Contact({
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-
         <FadeIn direction="up">
           <div className="mx-auto mb-14 max-w-3xl text-center md:mb-16">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2">
@@ -100,12 +148,9 @@ export default function Contact({
         </FadeIn>
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-
           <FadeIn direction="right">
             <div className="flex h-full flex-col">
-
               <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-bg-card/80 p-6 shadow-sm backdrop-blur-sm sm:p-8">
-
                 <div
                   aria-hidden="true"
                   className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl"
@@ -157,7 +202,6 @@ export default function Contact({
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {contactLinks.map((link) => {
                     const Icon = link.Icon;
-
                     const isExternal = link.href.startsWith("http");
 
                     return (
@@ -193,7 +237,6 @@ export default function Contact({
 
           <FadeIn direction="left" delay={0.1}>
             <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-bg-card/90 p-5 shadow-xl shadow-black/5 backdrop-blur-xl sm:p-8 lg:p-9">
-
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-primary/10 blur-[90px]"
@@ -222,7 +265,21 @@ export default function Contact({
           </FadeIn>
         </div>
 
-        {data.length > 0 && (
+        {/* Témoignages récupérés depuis l'API */}
+        {isLoadingTestimonials ? (
+          <section className="mt-24 md:mt-32" aria-label="Chargement des témoignages">
+            <div className="mx-auto h-9 max-w-md animate-pulse rounded-xl bg-text-secondary/10" />
+
+            <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+              {Array.from({ length: 3 }, (_, index) => (
+                <div
+                  key={`testimonial-skeleton-${index}`}
+                  className="h-64 animate-pulse rounded-3xl border border-border/70 bg-bg-card/80"
+                />
+              ))}
+            </div>
+          </section>
+        ) : testimonials.length > 0 ? (
           <section className="mt-24 md:mt-32">
             <FadeIn direction="up">
               <div className="mx-auto max-w-2xl text-center">
@@ -249,14 +306,13 @@ export default function Contact({
             </FadeIn>
 
             <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {data.map((testimonial, index) => (
+              {testimonials.map((testimonial, index) => (
                 <FadeIn
-                  key={`${testimonial.name}-${index}`}
+                  key={testimonial.id ?? `${testimonial.name}-${index}`}
                   delay={index * 0.08}
                   direction="up"
                 >
                   <figure className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-bg-card/80 p-6 shadow-sm backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 sm:p-7">
-
                     <div className="flex items-center justify-between">
                       <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-accent-blue text-white shadow-lg shadow-primary/20">
                         <Quote className="h-5 w-5 fill-current" />
@@ -304,7 +360,7 @@ export default function Contact({
               ))}
             </div>
           </section>
-        )}
+        ) : null}
       </div>
     </section>
   );

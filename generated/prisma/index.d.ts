@@ -6679,25 +6679,26 @@ export namespace Prisma {
   }
 
   export type ProjectAvgAggregateOutputType = {
+    likes: number | null
     order: number | null
   }
 
   export type ProjectSumAggregateOutputType = {
+    likes: number | null
     order: number | null
   }
 
   export type ProjectMinAggregateOutputType = {
     id: string | null
-    slug: string | null
-    numero: string | null
     titre: string | null
     description: string | null
-    descriptionLongue: string | null
-    image: string | null
     lien: string | null
+    lienCodeSource: string | null
     typeProjet: $Enums.ProjectType | null
     typeApplication: $Enums.ApplicationType | null
     featured: boolean | null
+    published: boolean | null
+    likes: number | null
     order: number | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -6705,16 +6706,15 @@ export namespace Prisma {
 
   export type ProjectMaxAggregateOutputType = {
     id: string | null
-    slug: string | null
-    numero: string | null
     titre: string | null
     description: string | null
-    descriptionLongue: string | null
-    image: string | null
     lien: string | null
+    lienCodeSource: string | null
     typeProjet: $Enums.ProjectType | null
     typeApplication: $Enums.ApplicationType | null
     featured: boolean | null
+    published: boolean | null
+    likes: number | null
     order: number | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -6722,18 +6722,17 @@ export namespace Prisma {
 
   export type ProjectCountAggregateOutputType = {
     id: number
-    slug: number
-    numero: number
     titre: number
     description: number
-    descriptionLongue: number
-    image: number
     lien: number
+    lienCodeSource: number
     typeProjet: number
     typeApplication: number
     technologies: number
     drivePhotos: number
     featured: number
+    published: number
+    likes: number
     order: number
     createdAt: number
     updatedAt: number
@@ -6742,25 +6741,26 @@ export namespace Prisma {
 
 
   export type ProjectAvgAggregateInputType = {
+    likes?: true
     order?: true
   }
 
   export type ProjectSumAggregateInputType = {
+    likes?: true
     order?: true
   }
 
   export type ProjectMinAggregateInputType = {
     id?: true
-    slug?: true
-    numero?: true
     titre?: true
     description?: true
-    descriptionLongue?: true
-    image?: true
     lien?: true
+    lienCodeSource?: true
     typeProjet?: true
     typeApplication?: true
     featured?: true
+    published?: true
+    likes?: true
     order?: true
     createdAt?: true
     updatedAt?: true
@@ -6768,16 +6768,15 @@ export namespace Prisma {
 
   export type ProjectMaxAggregateInputType = {
     id?: true
-    slug?: true
-    numero?: true
     titre?: true
     description?: true
-    descriptionLongue?: true
-    image?: true
     lien?: true
+    lienCodeSource?: true
     typeProjet?: true
     typeApplication?: true
     featured?: true
+    published?: true
+    likes?: true
     order?: true
     createdAt?: true
     updatedAt?: true
@@ -6785,18 +6784,17 @@ export namespace Prisma {
 
   export type ProjectCountAggregateInputType = {
     id?: true
-    slug?: true
-    numero?: true
     titre?: true
     description?: true
-    descriptionLongue?: true
-    image?: true
     lien?: true
+    lienCodeSource?: true
     typeProjet?: true
     typeApplication?: true
     technologies?: true
     drivePhotos?: true
     featured?: true
+    published?: true
+    likes?: true
     order?: true
     createdAt?: true
     updatedAt?: true
@@ -6891,18 +6889,17 @@ export namespace Prisma {
 
   export type ProjectGroupByOutputType = {
     id: string
-    slug: string
-    numero: string
     titre: string
     description: string
-    descriptionLongue: string
-    image: string
-    lien: string
+    lien: string | null
+    lienCodeSource: string | null
     typeProjet: $Enums.ProjectType
     typeApplication: $Enums.ApplicationType
     technologies: string[]
     drivePhotos: string[]
     featured: boolean
+    published: boolean
+    likes: number
     order: number
     createdAt: Date
     updatedAt: Date
@@ -6929,18 +6926,17 @@ export namespace Prisma {
 
   export type ProjectSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    slug?: boolean
-    numero?: boolean
     titre?: boolean
     description?: boolean
-    descriptionLongue?: boolean
-    image?: boolean
     lien?: boolean
+    lienCodeSource?: boolean
     typeProjet?: boolean
     typeApplication?: boolean
     technologies?: boolean
     drivePhotos?: boolean
     featured?: boolean
+    published?: boolean
+    likes?: boolean
     order?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6948,18 +6944,17 @@ export namespace Prisma {
 
   export type ProjectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    slug?: boolean
-    numero?: boolean
     titre?: boolean
     description?: boolean
-    descriptionLongue?: boolean
-    image?: boolean
     lien?: boolean
+    lienCodeSource?: boolean
     typeProjet?: boolean
     typeApplication?: boolean
     technologies?: boolean
     drivePhotos?: boolean
     featured?: boolean
+    published?: boolean
+    likes?: boolean
     order?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6967,18 +6962,17 @@ export namespace Prisma {
 
   export type ProjectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    slug?: boolean
-    numero?: boolean
     titre?: boolean
     description?: boolean
-    descriptionLongue?: boolean
-    image?: boolean
     lien?: boolean
+    lienCodeSource?: boolean
     typeProjet?: boolean
     typeApplication?: boolean
     technologies?: boolean
     drivePhotos?: boolean
     featured?: boolean
+    published?: boolean
+    likes?: boolean
     order?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -6986,42 +6980,40 @@ export namespace Prisma {
 
   export type ProjectSelectScalar = {
     id?: boolean
-    slug?: boolean
-    numero?: boolean
     titre?: boolean
     description?: boolean
-    descriptionLongue?: boolean
-    image?: boolean
     lien?: boolean
+    lienCodeSource?: boolean
     typeProjet?: boolean
     typeApplication?: boolean
     technologies?: boolean
     drivePhotos?: boolean
     featured?: boolean
+    published?: boolean
+    likes?: boolean
     order?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "slug" | "numero" | "titre" | "description" | "descriptionLongue" | "image" | "lien" | "typeProjet" | "typeApplication" | "technologies" | "drivePhotos" | "featured" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "titre" | "description" | "lien" | "lienCodeSource" | "typeProjet" | "typeApplication" | "technologies" | "drivePhotos" | "featured" | "published" | "likes" | "order" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 
   export type $ProjectPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Project"
     objects: {}
     scalars: $Extensions.GetPayloadResult<{
       id: string
-      slug: string
-      numero: string
       titre: string
       description: string
-      descriptionLongue: string
-      image: string
-      lien: string
+      lien: string | null
+      lienCodeSource: string | null
       typeProjet: $Enums.ProjectType
       typeApplication: $Enums.ApplicationType
       technologies: string[]
       drivePhotos: string[]
       featured: boolean
+      published: boolean
+      likes: number
       order: number
       createdAt: Date
       updatedAt: Date
@@ -7449,18 +7441,17 @@ export namespace Prisma {
    */
   interface ProjectFieldRefs {
     readonly id: FieldRef<"Project", 'String'>
-    readonly slug: FieldRef<"Project", 'String'>
-    readonly numero: FieldRef<"Project", 'String'>
     readonly titre: FieldRef<"Project", 'String'>
     readonly description: FieldRef<"Project", 'String'>
-    readonly descriptionLongue: FieldRef<"Project", 'String'>
-    readonly image: FieldRef<"Project", 'String'>
     readonly lien: FieldRef<"Project", 'String'>
+    readonly lienCodeSource: FieldRef<"Project", 'String'>
     readonly typeProjet: FieldRef<"Project", 'ProjectType'>
     readonly typeApplication: FieldRef<"Project", 'ApplicationType'>
     readonly technologies: FieldRef<"Project", 'String[]'>
     readonly drivePhotos: FieldRef<"Project", 'String[]'>
     readonly featured: FieldRef<"Project", 'Boolean'>
+    readonly published: FieldRef<"Project", 'Boolean'>
+    readonly likes: FieldRef<"Project", 'Int'>
     readonly order: FieldRef<"Project", 'Int'>
     readonly createdAt: FieldRef<"Project", 'DateTime'>
     readonly updatedAt: FieldRef<"Project", 'DateTime'>
@@ -17640,18 +17631,17 @@ export namespace Prisma {
 
   export const ProjectScalarFieldEnum: {
     id: 'id',
-    slug: 'slug',
-    numero: 'numero',
     titre: 'titre',
     description: 'description',
-    descriptionLongue: 'descriptionLongue',
-    image: 'image',
     lien: 'lien',
+    lienCodeSource: 'lienCodeSource',
     typeProjet: 'typeProjet',
     typeApplication: 'typeApplication',
     technologies: 'technologies',
     drivePhotos: 'drivePhotos',
     featured: 'featured',
+    published: 'published',
+    likes: 'likes',
     order: 'order',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -18238,18 +18228,17 @@ export namespace Prisma {
     OR?: ProjectWhereInput[]
     NOT?: ProjectWhereInput | ProjectWhereInput[]
     id?: StringFilter<"Project"> | string
-    slug?: StringFilter<"Project"> | string
-    numero?: StringFilter<"Project"> | string
     titre?: StringFilter<"Project"> | string
     description?: StringFilter<"Project"> | string
-    descriptionLongue?: StringFilter<"Project"> | string
-    image?: StringFilter<"Project"> | string
-    lien?: StringFilter<"Project"> | string
+    lien?: StringNullableFilter<"Project"> | string | null
+    lienCodeSource?: StringNullableFilter<"Project"> | string | null
     typeProjet?: EnumProjectTypeFilter<"Project"> | $Enums.ProjectType
     typeApplication?: EnumApplicationTypeFilter<"Project"> | $Enums.ApplicationType
     technologies?: StringNullableListFilter<"Project">
     drivePhotos?: StringNullableListFilter<"Project">
     featured?: BoolFilter<"Project"> | boolean
+    published?: BoolFilter<"Project"> | boolean
+    likes?: IntFilter<"Project"> | number
     order?: IntFilter<"Project"> | number
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
@@ -18257,18 +18246,17 @@ export namespace Prisma {
 
   export type ProjectOrderByWithRelationInput = {
     id?: SortOrder
-    slug?: SortOrder
-    numero?: SortOrder
     titre?: SortOrder
     description?: SortOrder
-    descriptionLongue?: SortOrder
-    image?: SortOrder
-    lien?: SortOrder
+    lien?: SortOrderInput | SortOrder
+    lienCodeSource?: SortOrderInput | SortOrder
     typeProjet?: SortOrder
     typeApplication?: SortOrder
     technologies?: SortOrder
     drivePhotos?: SortOrder
     featured?: SortOrder
+    published?: SortOrder
+    likes?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -18276,40 +18264,38 @@ export namespace Prisma {
 
   export type ProjectWhereUniqueInput = Prisma.AtLeast<{
     id?: string
-    slug?: string
     AND?: ProjectWhereInput | ProjectWhereInput[]
     OR?: ProjectWhereInput[]
     NOT?: ProjectWhereInput | ProjectWhereInput[]
-    numero?: StringFilter<"Project"> | string
     titre?: StringFilter<"Project"> | string
     description?: StringFilter<"Project"> | string
-    descriptionLongue?: StringFilter<"Project"> | string
-    image?: StringFilter<"Project"> | string
-    lien?: StringFilter<"Project"> | string
+    lien?: StringNullableFilter<"Project"> | string | null
+    lienCodeSource?: StringNullableFilter<"Project"> | string | null
     typeProjet?: EnumProjectTypeFilter<"Project"> | $Enums.ProjectType
     typeApplication?: EnumApplicationTypeFilter<"Project"> | $Enums.ApplicationType
     technologies?: StringNullableListFilter<"Project">
     drivePhotos?: StringNullableListFilter<"Project">
     featured?: BoolFilter<"Project"> | boolean
+    published?: BoolFilter<"Project"> | boolean
+    likes?: IntFilter<"Project"> | number
     order?: IntFilter<"Project"> | number
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
-  }, "id" | "slug">
+  }, "id">
 
   export type ProjectOrderByWithAggregationInput = {
     id?: SortOrder
-    slug?: SortOrder
-    numero?: SortOrder
     titre?: SortOrder
     description?: SortOrder
-    descriptionLongue?: SortOrder
-    image?: SortOrder
-    lien?: SortOrder
+    lien?: SortOrderInput | SortOrder
+    lienCodeSource?: SortOrderInput | SortOrder
     typeProjet?: SortOrder
     typeApplication?: SortOrder
     technologies?: SortOrder
     drivePhotos?: SortOrder
     featured?: SortOrder
+    published?: SortOrder
+    likes?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -18325,18 +18311,17 @@ export namespace Prisma {
     OR?: ProjectScalarWhereWithAggregatesInput[]
     NOT?: ProjectScalarWhereWithAggregatesInput | ProjectScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Project"> | string
-    slug?: StringWithAggregatesFilter<"Project"> | string
-    numero?: StringWithAggregatesFilter<"Project"> | string
     titre?: StringWithAggregatesFilter<"Project"> | string
     description?: StringWithAggregatesFilter<"Project"> | string
-    descriptionLongue?: StringWithAggregatesFilter<"Project"> | string
-    image?: StringWithAggregatesFilter<"Project"> | string
-    lien?: StringWithAggregatesFilter<"Project"> | string
+    lien?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    lienCodeSource?: StringNullableWithAggregatesFilter<"Project"> | string | null
     typeProjet?: EnumProjectTypeWithAggregatesFilter<"Project"> | $Enums.ProjectType
     typeApplication?: EnumApplicationTypeWithAggregatesFilter<"Project"> | $Enums.ApplicationType
     technologies?: StringNullableListFilter<"Project">
     drivePhotos?: StringNullableListFilter<"Project">
     featured?: BoolWithAggregatesFilter<"Project"> | boolean
+    published?: BoolWithAggregatesFilter<"Project"> | boolean
+    likes?: IntWithAggregatesFilter<"Project"> | number
     order?: IntWithAggregatesFilter<"Project"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
@@ -19259,18 +19244,17 @@ export namespace Prisma {
 
   export type ProjectCreateInput = {
     id?: string
-    slug: string
-    numero: string
     titre: string
     description: string
-    descriptionLongue: string
-    image: string
-    lien: string
+    lien?: string | null
+    lienCodeSource?: string | null
     typeProjet?: $Enums.ProjectType
     typeApplication?: $Enums.ApplicationType
     technologies?: ProjectCreatetechnologiesInput | string[]
     drivePhotos?: ProjectCreatedrivePhotosInput | string[]
     featured?: boolean
+    published?: boolean
+    likes?: number
     order?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -19278,18 +19262,17 @@ export namespace Prisma {
 
   export type ProjectUncheckedCreateInput = {
     id?: string
-    slug: string
-    numero: string
     titre: string
     description: string
-    descriptionLongue: string
-    image: string
-    lien: string
+    lien?: string | null
+    lienCodeSource?: string | null
     typeProjet?: $Enums.ProjectType
     typeApplication?: $Enums.ApplicationType
     technologies?: ProjectCreatetechnologiesInput | string[]
     drivePhotos?: ProjectCreatedrivePhotosInput | string[]
     featured?: boolean
+    published?: boolean
+    likes?: number
     order?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -19297,18 +19280,17 @@ export namespace Prisma {
 
   export type ProjectUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    numero?: StringFieldUpdateOperationsInput | string
     titre?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
-    descriptionLongue?: StringFieldUpdateOperationsInput | string
-    image?: StringFieldUpdateOperationsInput | string
-    lien?: StringFieldUpdateOperationsInput | string
+    lien?: NullableStringFieldUpdateOperationsInput | string | null
+    lienCodeSource?: NullableStringFieldUpdateOperationsInput | string | null
     typeProjet?: EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
     typeApplication?: EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
     technologies?: ProjectUpdatetechnologiesInput | string[]
     drivePhotos?: ProjectUpdatedrivePhotosInput | string[]
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published?: BoolFieldUpdateOperationsInput | boolean
+    likes?: IntFieldUpdateOperationsInput | number
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19316,18 +19298,17 @@ export namespace Prisma {
 
   export type ProjectUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    numero?: StringFieldUpdateOperationsInput | string
     titre?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
-    descriptionLongue?: StringFieldUpdateOperationsInput | string
-    image?: StringFieldUpdateOperationsInput | string
-    lien?: StringFieldUpdateOperationsInput | string
+    lien?: NullableStringFieldUpdateOperationsInput | string | null
+    lienCodeSource?: NullableStringFieldUpdateOperationsInput | string | null
     typeProjet?: EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
     typeApplication?: EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
     technologies?: ProjectUpdatetechnologiesInput | string[]
     drivePhotos?: ProjectUpdatedrivePhotosInput | string[]
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published?: BoolFieldUpdateOperationsInput | boolean
+    likes?: IntFieldUpdateOperationsInput | number
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19335,18 +19316,17 @@ export namespace Prisma {
 
   export type ProjectCreateManyInput = {
     id?: string
-    slug: string
-    numero: string
     titre: string
     description: string
-    descriptionLongue: string
-    image: string
-    lien: string
+    lien?: string | null
+    lienCodeSource?: string | null
     typeProjet?: $Enums.ProjectType
     typeApplication?: $Enums.ApplicationType
     technologies?: ProjectCreatetechnologiesInput | string[]
     drivePhotos?: ProjectCreatedrivePhotosInput | string[]
     featured?: boolean
+    published?: boolean
+    likes?: number
     order?: number
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -19354,18 +19334,17 @@ export namespace Prisma {
 
   export type ProjectUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    numero?: StringFieldUpdateOperationsInput | string
     titre?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
-    descriptionLongue?: StringFieldUpdateOperationsInput | string
-    image?: StringFieldUpdateOperationsInput | string
-    lien?: StringFieldUpdateOperationsInput | string
+    lien?: NullableStringFieldUpdateOperationsInput | string | null
+    lienCodeSource?: NullableStringFieldUpdateOperationsInput | string | null
     typeProjet?: EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
     typeApplication?: EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
     technologies?: ProjectUpdatetechnologiesInput | string[]
     drivePhotos?: ProjectUpdatedrivePhotosInput | string[]
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published?: BoolFieldUpdateOperationsInput | boolean
+    likes?: IntFieldUpdateOperationsInput | number
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19373,18 +19352,17 @@ export namespace Prisma {
 
   export type ProjectUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
-    slug?: StringFieldUpdateOperationsInput | string
-    numero?: StringFieldUpdateOperationsInput | string
     titre?: StringFieldUpdateOperationsInput | string
     description?: StringFieldUpdateOperationsInput | string
-    descriptionLongue?: StringFieldUpdateOperationsInput | string
-    image?: StringFieldUpdateOperationsInput | string
-    lien?: StringFieldUpdateOperationsInput | string
+    lien?: NullableStringFieldUpdateOperationsInput | string | null
+    lienCodeSource?: NullableStringFieldUpdateOperationsInput | string | null
     typeProjet?: EnumProjectTypeFieldUpdateOperationsInput | $Enums.ProjectType
     typeApplication?: EnumApplicationTypeFieldUpdateOperationsInput | $Enums.ApplicationType
     technologies?: ProjectUpdatetechnologiesInput | string[]
     drivePhotos?: ProjectUpdatedrivePhotosInput | string[]
     featured?: BoolFieldUpdateOperationsInput | boolean
+    published?: BoolFieldUpdateOperationsInput | boolean
+    likes?: IntFieldUpdateOperationsInput | number
     order?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20365,39 +20343,38 @@ export namespace Prisma {
 
   export type ProjectCountOrderByAggregateInput = {
     id?: SortOrder
-    slug?: SortOrder
-    numero?: SortOrder
     titre?: SortOrder
     description?: SortOrder
-    descriptionLongue?: SortOrder
-    image?: SortOrder
     lien?: SortOrder
+    lienCodeSource?: SortOrder
     typeProjet?: SortOrder
     typeApplication?: SortOrder
     technologies?: SortOrder
     drivePhotos?: SortOrder
     featured?: SortOrder
+    published?: SortOrder
+    likes?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ProjectAvgOrderByAggregateInput = {
+    likes?: SortOrder
     order?: SortOrder
   }
 
   export type ProjectMaxOrderByAggregateInput = {
     id?: SortOrder
-    slug?: SortOrder
-    numero?: SortOrder
     titre?: SortOrder
     description?: SortOrder
-    descriptionLongue?: SortOrder
-    image?: SortOrder
     lien?: SortOrder
+    lienCodeSource?: SortOrder
     typeProjet?: SortOrder
     typeApplication?: SortOrder
     featured?: SortOrder
+    published?: SortOrder
+    likes?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -20405,22 +20382,22 @@ export namespace Prisma {
 
   export type ProjectMinOrderByAggregateInput = {
     id?: SortOrder
-    slug?: SortOrder
-    numero?: SortOrder
     titre?: SortOrder
     description?: SortOrder
-    descriptionLongue?: SortOrder
-    image?: SortOrder
     lien?: SortOrder
+    lienCodeSource?: SortOrder
     typeProjet?: SortOrder
     typeApplication?: SortOrder
     featured?: SortOrder
+    published?: SortOrder
+    likes?: SortOrder
     order?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ProjectSumOrderByAggregateInput = {
+    likes?: SortOrder
     order?: SortOrder
   }
 
