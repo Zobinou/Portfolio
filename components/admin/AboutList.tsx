@@ -462,6 +462,7 @@ export default function AboutList() {
 
                                                 <CardTitle className="mt-3 wrap-break-word text-lg leading-relaxed text-text-primary">
                                                     {item.titlePrefix}
+                                                    {" "}
                                                     <span className="text-primary">
                                                         {item.titleHighlight}
                                                     </span>

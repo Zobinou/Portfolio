@@ -884,6 +884,7 @@ export default function AboutForm({ id }: { id?: string }) {
 
                                     <p className="wrap-break-word text-xl font-bold leading-relaxed text-text-primary sm:text-2xl">
                                         {form.titlePrefix}
+                                        {" "}
                                         <span className="text-primary">
                                             {form.titleHighlight}
                                         </span>
@@ -1250,6 +1251,7 @@ export default function AboutForm({ id }: { id?: string }) {
 
                                 <h3 className="mt-4 wrap-break-word text-lg font-bold leading-relaxed text-text-primary">
                                     {form.titlePrefix}
+                                    {" "}
                                     <span className="text-primary">
                                         {form.titleHighlight}
                                     </span>
