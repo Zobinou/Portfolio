@@ -7,6 +7,8 @@ export const metadata: Metadata = {
     description: "Modification d'une section À propos.",
 };
 
+export const instant = false;
+
 type PageProps = {
     params: Promise<{
         id: string;

@@ -37,7 +37,16 @@ export const aboutSchema = z.object({
 
     highlightDescription: z.string().trim().min(1, "La description de l'encadré est requise").max(250),
 
-    stats: z.array(aboutStatSchema).min(1, "Ajoutez au moins une statistique").max(8, "Vous pouvez ajouter 8 statistiques au maximum"),
+    objectives: z.string().trim().min(10, "Les objectifs doivent contenir au moins 10 caractères").max(1000),
+
+    interests: z
+        .array(z.string().trim().min(1, "Un centre d'intérêt est requis").max(120))
+        .min(1, "Ajoutez au moins un centre d'intérêt")
+        .max(10, "Vous pouvez ajouter 10 centres d'intérêt au maximum"),
+
+    stats: z
+        .array(aboutStatSchema)
+        .max(8, "Vous pouvez ajouter 8 statistiques au maximum"),
 });
 
 export type AboutFormValues = z.infer<typeof aboutSchema>;

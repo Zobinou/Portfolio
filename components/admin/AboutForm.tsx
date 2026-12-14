@@ -31,6 +31,7 @@ import {
     Smartphone,
     Sparkles,
     Star,
+    Target,
     Trash2,
     Users,
     AlertCircle,
@@ -86,6 +87,17 @@ const STAT_ICON_COMPONENTS: Record<string, LucideIcon> = {
     Award,
 };
 
+const DEFAULT_OBJECTIVES =
+    "Développer mes compétences techniques, acquérir de l'expérience professionnelle et participer à des projets numériques à forte valeur ajoutée.";
+
+const DEFAULT_INTERESTS = [
+    "Analyse et exploitation des données",
+    "Développement web et conception d'interfaces",
+    "ERP et digitalisation des processus",
+    "Marketing digital et communication numérique",
+    "Innovation et nouvelles technologies",
+];
+
 const DEFAULT_FORM: AboutFormValues = {
     badge: "About Me",
     titlePrefix: "Je suis passionnée par la création de ",
@@ -95,6 +107,8 @@ const DEFAULT_FORM: AboutFormValues = {
     highlightTitle: "Toujours prête à apprendre",
     highlightDescription:
         "Curiosité, créativité et amélioration continue.",
+    objectives: DEFAULT_OBJECTIVES,
+    interests: DEFAULT_INTERESTS,
     stats: [
         {
             icon: "Code2",
@@ -187,6 +201,11 @@ function normalizeAbout(about: ApiAbout): AboutFormValues {
         highlightTitle: about.highlightTitle || DEFAULT_FORM.highlightTitle,
         highlightDescription:
             about.highlightDescription || DEFAULT_FORM.highlightDescription,
+        objectives: about.objectives || DEFAULT_OBJECTIVES,
+        interests:
+            Array.isArray(about.interests) && about.interests.length > 0
+                ? about.interests
+                : DEFAULT_INTERESTS,
         stats:
             about.stats.length > 0
                 ? about.stats.map((stat, index) => ({
@@ -200,7 +219,7 @@ function normalizeAbout(about: ApiAbout): AboutFormValues {
                     description: stat.description,
                     order: index,
                 }))
-                : DEFAULT_FORM.stats,
+                : [],
     };
 }
 
@@ -370,7 +389,7 @@ export default function AboutForm({ id }: { id?: string }) {
     }, [fetchAboutData, id]);
 
     const updateField = (
-        field: Exclude<keyof AboutFormValues, "stats">,
+        field: Exclude<keyof AboutFormValues, "stats" | "interests">,
         value: string
     ) => {
         setForm((current) => ({ ...current, [field]: value }));
@@ -438,21 +457,8 @@ export default function AboutForm({ id }: { id?: string }) {
         setSuccess(null);
     };
 
+    // ✅ Suppression autorisée jusqu'à 0 (stats facultatives)
     const removeStat = (index: number) => {
-        if (form.stats.length <= 1) {
-            const message =
-                "Vous devez conserver au moins une statistique.";
-
-            setError(message);
-
-            notifyAdmin("Action impossible", {
-                type: "warning",
-                description: message,
-            });
-
-            return;
-        }
-
         setForm((current) => ({
             ...current,
             stats: current.stats
@@ -482,6 +488,67 @@ export default function AboutForm({ id }: { id?: string }) {
                 stats: stats.map((stat, order) => ({ ...stat, order })),
             };
         });
+
+        setError(null);
+        setSuccess(null);
+    };
+
+    // ---- Centres d'intérêt ----
+
+    const updateInterest = (index: number, value: string) => {
+        setForm((current) => {
+            const interests = [...current.interests];
+            interests[index] = value;
+            return { ...current, interests };
+        });
+
+        setError(null);
+        setSuccess(null);
+    };
+
+    const addInterest = () => {
+        if (form.interests.length >= 10) {
+            const message =
+                "Vous ne pouvez pas ajouter plus de 10 centres d'intérêt.";
+
+            setError(message);
+
+            notifyAdmin("Limite atteinte", {
+                type: "warning",
+                description: message,
+            });
+
+            return;
+        }
+
+        setForm((current) => ({
+            ...current,
+            interests: [...current.interests, ""],
+        }));
+
+        setError(null);
+        setSuccess(null);
+    };
+
+    const removeInterest = (index: number) => {
+        if (form.interests.length <= 1) {
+            const message =
+                "Vous devez conserver au moins un centre d'intérêt.";
+
+            setError(message);
+
+            notifyAdmin("Action impossible", {
+                type: "warning",
+                description: message,
+            });
+
+            return;
+        }
+
+        setForm((current) => ({
+            ...current,
+            interests: current.interests.filter((_, i) => i !== index),
+        }));
 
         setError(null);
         setSuccess(null);
@@ -780,6 +847,7 @@ export default function AboutForm({ id }: { id?: string }) {
                 className="grid items-start gap-6 xl:grid-cols-3"
             >
                 <div className="min-w-0 space-y-6 xl:col-span-2">
+                    {/* ---------- Informations générales ---------- */}
                     <Card className={cardClass}>
                         <SectionHeading
                             icon={FileText}
@@ -924,6 +992,7 @@ export default function AboutForm({ id }: { id?: string }) {
                         </CardContent>
                     </Card>
 
+                    {/* ---------- Encadré de mise en avant ---------- */}
                     <Card className={cardClass}>
                         <SectionHeading
                             icon={Lightbulb}
@@ -997,11 +1066,116 @@ export default function AboutForm({ id }: { id?: string }) {
                         </CardContent>
                     </Card>
 
+                    {/* ---------- Objectifs & centres d'intérêt ---------- */}
+                    <Card className={cardClass}>
+                        <SectionHeading
+                            icon={Target}
+                            title="Objectifs & centres d'intérêt"
+                            description="Présentez vos objectifs professionnels et vos domaines d'intérêt."
+                        />
+
+                        <CardContent className="space-y-6 p-5 sm:p-6">
+                            <div>
+                                <label
+                                    htmlFor="about-objectives"
+                                    className={labelClass}
+                                >
+                                    Mes objectifs
+                                </label>
+
+                                <textarea
+                                    id="about-objectives"
+                                    value={form.objectives}
+                                    onChange={(e) =>
+                                        updateField("objectives", e.target.value)
+                                    }
+                                    maxLength={1000}
+                                    rows={4}
+                                    placeholder="Développer mes compétences techniques, acquérir de l'expérience professionnelle et participer à des projets numériques à forte valeur ajoutée."
+                                    className={`${inputClass} resize-y`}
+                                />
+
+                                <div className="mt-2 flex flex-wrap justify-between gap-2">
+                                    <p className={helperClass}>
+                                        Décrivez vos objectifs professionnels.
+                                    </p>
+                                    <span className="text-xs tabular-nums text-text-muted">
+                                        {form.objectives.length}/1000
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div className="border-t border-gray-200 pt-6 dark:border-gray-800">
+                                <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                                    <div>
+                                        <h3 className="text-sm font-bold text-text-primary">
+                                            Mes centres d&apos;intérêt
+                                        </h3>
+
+                                        <p className="mt-1 text-xs text-text-muted">
+                                            Ajoutez jusqu&apos;à 10 centres d&apos;intérêt.
+                                        </p>
+                                    </div>
+
+                                    <Button
+                                        type="button"
+                                        onClick={addInterest}
+                                        disabled={form.interests.length >= 10}
+                                        className="h-10 gap-2 rounded-xl"
+                                    >
+                                        <Plus size={16} />
+                                        Ajouter un centre d&apos;intérêt
+                                    </Button>
+                                </div>
+
+                                <div className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-3 dark:border-gray-800 dark:bg-gray-950/40">
+                                    <p className="text-xs text-text-muted">
+                                        Nombre de centres d&apos;intérêt
+                                    </p>
+
+                                    <span className="shrink-0 rounded-lg bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                                        {form.interests.length} / 10
+                                    </span>
+                                </div>
+
+                                <div className="space-y-3">
+                                    {form.interests.map((interest, index) => (
+                                        <div
+                                            key={index}
+                                            className="flex items-center gap-2"
+                                        >
+                                            <input
+                                                value={interest}
+                                                onChange={(e) =>
+                                                    updateInterest(index, e.target.value)
+                                                }
+                                                maxLength={120}
+                                                placeholder="Centre d'intérêt"
+                                                className={inputClass}
+                                            />
+
+                                            <button
+                                                type="button"
+                                                onClick={() => removeInterest(index)}
+                                                disabled={form.interests.length <= 1}
+                                                aria-label="Supprimer ce centre d'intérêt"
+                                                className="shrink-0 rounded-lg p-2 text-red-500 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-30"
+                                            >
+                                                <Trash2 size={17} />
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </CardContent>
+                    </Card>
+
+                    {/* ---------- Statistiques (facultatives) ---------- */}
                     <Card className={cardClass}>
                         <SectionHeading
                             icon={Layers}
-                            title="Statistiques"
-                            description="Gérez les chiffres et les informations présentés sur votre portfolio."
+                            title="Statistiques (facultatif)"
+                            description="Ajoutez des chiffres pour mettre en avant votre profil. Vous pouvez laisser cette section vide."
                         />
 
                         <CardContent className="space-y-5 p-5 sm:p-6">
@@ -1011,7 +1185,7 @@ export default function AboutForm({ id }: { id?: string }) {
                                         Vos statistiques
                                     </p>
                                     <p className="mt-1 text-xs text-text-muted">
-                                        Ajoutez jusqu&apos;à 8 éléments.
+                                        Ajoutez jusqu&apos;à 8 éléments (facultatif).
                                     </p>
                                 </div>
 
@@ -1041,183 +1215,188 @@ export default function AboutForm({ id }: { id?: string }) {
                                 </span>
                             </div>
 
-                            <div className="space-y-5">
-                                {form.stats.map((stat, index) => {
-                                    const StatIcon =
-                                        STAT_ICON_COMPONENTS[stat.icon] ?? Code2;
+                            {form.stats.length === 0 ? (
+                                <div className="rounded-xl border border-dashed border-gray-300 bg-white/60 p-6 text-center text-sm text-text-muted dark:border-gray-700 dark:bg-gray-950/40">
+                                    Aucune statistique configurée. Cette section est facultative.
+                                </div>
+                            ) : (
+                                <div className="space-y-5">
+                                    {form.stats.map((stat, index) => {
+                                        const StatIcon =
+                                            STAT_ICON_COMPONENTS[stat.icon] ?? Code2;
 
-                                    return (
-                                        <div
-                                            key={`${index}-${stat.icon}`}
-                                            className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-100/80 dark:border-gray-800 dark:bg-gray-950/50"
-                                        >
-                                            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 p-4 dark:border-gray-800">
-                                                <div className="flex min-w-0 items-center gap-3">
-                                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                                                        <StatIcon size={20} />
-                                                    </div>
-
-                                                    <div className="min-w-0">
-                                                        <p className="text-sm font-bold text-text-primary">
-                                                            Statistique {index + 1}
-                                                        </p>
-                                                        <p className="text-xs text-text-muted">
-                                                            Position {index + 1}
-                                                        </p>
-                                                    </div>
-                                                </div>
-
-                                                <div className="flex items-center gap-1">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => moveStat(index, "up")}
-                                                        disabled={index === 0}
-                                                        aria-label="Déplacer vers le haut"
-                                                        className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-white hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-gray-800"
-                                                    >
-                                                        <ArrowUp size={17} />
-                                                    </button>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => moveStat(index, "down")}
-                                                        disabled={index === form.stats.length - 1}
-                                                        aria-label="Déplacer vers le bas"
-                                                        className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-white hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-gray-800"
-                                                    >
-                                                        <ArrowDown size={17} />
-                                                    </button>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => removeStat(index)}
-                                                        disabled={form.stats.length <= 1}
-                                                        aria-label="Supprimer cette statistique"
-                                                        className="rounded-lg p-2 text-red-500 transition-colors hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-30"
-                                                    >
-                                                        <Trash2 size={17} />
-                                                    </button>
-                                                </div>
-                                            </div>
-
-                                            <div className="space-y-5 p-4">
-                                                <div>
-                                                    <label
-                                                        htmlFor={`stat-icon-${index}`}
-                                                        className={labelClass}
-                                                    >
-                                                        Icône
-                                                    </label>
-
-                                                    <select
-                                                        id={`stat-icon-${index}`}
-                                                        value={stat.icon}
-                                                        onChange={(e) =>
-                                                            updateStat(index, "icon", e.target.value)
-                                                        }
-                                                        className={inputClass}
-                                                    >
-                                                        {ABOUT_STAT_ICONS.map((icon) => (
-                                                            <option key={icon} value={icon}>
-                                                                {icon}
-                                                            </option>
-                                                        ))}
-                                                    </select>
-                                                </div>
-
-                                                <div className="grid gap-5 sm:grid-cols-2">
-                                                    <div>
-                                                        <label
-                                                            htmlFor={`stat-value-${index}`}
-                                                            className={labelClass}
-                                                        >
-                                                            Valeur
-                                                        </label>
-
-                                                        <input
-                                                            id={`stat-value-${index}`}
-                                                            value={stat.value}
-                                                            onChange={(e) =>
-                                                                updateStat(index, "value", e.target.value)
-                                                            }
-                                                            maxLength={30}
-                                                            placeholder="5+"
-                                                            className={inputClass}
-                                                        />
-                                                    </div>
-
-                                                    <div>
-                                                        <label
-                                                            htmlFor={`stat-label-${index}`}
-                                                            className={labelClass}
-                                                        >
-                                                            Intitulé
-                                                        </label>
-
-                                                        <input
-                                                            id={`stat-label-${index}`}
-                                                            value={stat.label}
-                                                            onChange={(e) =>
-                                                                updateStat(index, "label", e.target.value)
-                                                            }
-                                                            maxLength={80}
-                                                            placeholder="Projets réalisés"
-                                                            className={inputClass}
-                                                        />
-                                                    </div>
-                                                </div>
-
-                                                <div>
-                                                    <label
-                                                        htmlFor={`stat-description-${index}`}
-                                                        className={labelClass}
-                                                    >
-                                                        Description
-                                                    </label>
-
-                                                    <textarea
-                                                        id={`stat-description-${index}`}
-                                                        value={stat.description}
-                                                        onChange={(e) =>
-                                                            updateStat(index, "description", e.target.value)
-                                                        }
-                                                        maxLength={180}
-                                                        rows={2}
-                                                        placeholder="Description de cette statistique."
-                                                        className={`${inputClass} resize-y`}
-                                                    />
-                                                </div>
-
-                                                <div className="rounded-xl border border-primary/15 bg-primary/5 p-4">
-                                                    <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-                                                        <Info size={14} />
-                                                        Aperçu
-                                                    </div>
-
-                                                    <div className="flex items-center gap-3">
-                                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                                                            <StatIcon size={21} />
+                                        return (
+                                            <div
+                                                key={`${index}-${stat.icon}`}
+                                                className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-100/80 dark:border-gray-800 dark:bg-gray-950/50"
+                                            >
+                                                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 p-4 dark:border-gray-800">
+                                                    <div className="flex min-w-0 items-center gap-3">
+                                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                                            <StatIcon size={20} />
                                                         </div>
 
                                                         <div className="min-w-0">
-                                                            <p className="wrap-break-word font-bold text-text-primary">
-                                                                {stat.value || "—"}{" "}
-                                                                <span className="font-medium">
-                                                                    {stat.label || "Intitulé"}
-                                                                </span>
+                                                            <p className="text-sm font-bold text-text-primary">
+                                                                Statistique {index + 1}
                                                             </p>
+                                                            <p className="text-xs text-text-muted">
+                                                                Position {index + 1}
+                                                            </p>
+                                                        </div>
+                                                    </div>
 
-                                                            <p className="mt-1 wrap-break-word text-xs leading-5 text-text-secondary">
-                                                                {stat.description || "Description"}
-                                                            </p>
+                                                    <div className="flex items-center gap-1">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveStat(index, "up")}
+                                                            disabled={index === 0}
+                                                            aria-label="Déplacer vers le haut"
+                                                            className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-white hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-gray-800"
+                                                        >
+                                                            <ArrowUp size={17} />
+                                                        </button>
+
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => moveStat(index, "down")}
+                                                            disabled={index === form.stats.length - 1}
+                                                            aria-label="Déplacer vers le bas"
+                                                            className="rounded-lg p-2 text-text-secondary transition-colors hover:bg-white hover:text-primary disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-gray-800"
+                                                        >
+                                                            <ArrowDown size={17} />
+                                                        </button>
+
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => removeStat(index)}
+                                                            aria-label="Supprimer cette statistique"
+                                                            className="rounded-lg p-2 text-red-500 transition-colors hover:bg-red-500/10"
+                                                        >
+                                                            <Trash2 size={17} />
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <div className="space-y-5 p-4">
+                                                    <div>
+                                                        <label
+                                                            htmlFor={`stat-icon-${index}`}
+                                                            className={labelClass}
+                                                        >
+                                                            Icône
+                                                        </label>
+
+                                                        <select
+                                                            id={`stat-icon-${index}`}
+                                                            value={stat.icon}
+                                                            onChange={(e) =>
+                                                                updateStat(index, "icon", e.target.value)
+                                                            }
+                                                            className={inputClass}
+                                                        >
+                                                            {ABOUT_STAT_ICONS.map((icon) => (
+                                                                <option key={icon} value={icon}>
+                                                                    {icon}
+                                                                </option>
+                                                            ))}
+                                                        </select>
+                                                    </div>
+
+                                                    <div className="grid gap-5 sm:grid-cols-2">
+                                                        <div>
+                                                            <label
+                                                                htmlFor={`stat-value-${index}`}
+                                                                className={labelClass}
+                                                            >
+                                                                Valeur
+                                                            </label>
+
+                                                            <input
+                                                                id={`stat-value-${index}`}
+                                                                value={stat.value}
+                                                                onChange={(e) =>
+                                                                    updateStat(index, "value", e.target.value)
+                                                                }
+                                                                maxLength={30}
+                                                                placeholder="5+"
+                                                                className={inputClass}
+                                                            />
+                                                        </div>
+
+                                                        <div>
+                                                            <label
+                                                                htmlFor={`stat-label-${index}`}
+                                                                className={labelClass}
+                                                            >
+                                                                Intitulé
+                                                            </label>
+
+                                                            <input
+                                                                id={`stat-label-${index}`}
+                                                                value={stat.label}
+                                                                onChange={(e) =>
+                                                                    updateStat(index, "label", e.target.value)
+                                                                }
+                                                                maxLength={80}
+                                                                placeholder="Projets réalisés"
+                                                                className={inputClass}
+                                                            />
+                                                        </div>
+                                                    </div>
+
+                                                    <div>
+                                                        <label
+                                                            htmlFor={`stat-description-${index}`}
+                                                            className={labelClass}
+                                                        >
+                                                            Description
+                                                        </label>
+
+                                                        <textarea
+                                                            id={`stat-description-${index}`}
+                                                            value={stat.description}
+                                                            onChange={(e) =>
+                                                                updateStat(index, "description", e.target.value)
+                                                            }
+                                                            maxLength={180}
+                                                            rows={2}
+                                                            placeholder="Description de cette statistique."
+                                                            className={`${inputClass} resize-y`}
+                                                        />
+                                                    </div>
+
+                                                    <div className="rounded-xl border border-primary/15 bg-primary/5 p-4">
+                                                        <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
+                                                            <Info size={14} />
+                                                            Aperçu
+                                                        </div>
+
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                                                                <StatIcon size={21} />
+                                                            </div>
+
+                                                            <div className="min-w-0">
+                                                                <p className="wrap-break-word font-bold text-text-primary">
+                                                                    {stat.value || "—"}{" "}
+                                                                    <span className="font-medium">
+                                                                        {stat.label || "Intitulé"}
+                                                                    </span>
+                                                                </p>
+
+                                                                <p className="mt-1 wrap-break-word text-xs leading-5 text-text-secondary">
+                                                                    {stat.description || "Description"}
+                                                                </p>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    );
-                                })}
-                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
                         </CardContent>
                     </Card>
                 </div>
@@ -1260,45 +1439,79 @@ export default function AboutForm({ id }: { id?: string }) {
                                 <p className="mt-3 line-clamp-5 text-xs leading-6 text-text-secondary">
                                     {form.description}
                                 </p>
-                            </div>
 
-                            <div className="space-y-3">
-                                <div className="flex items-center justify-between gap-2">
-                                    <p className="text-sm font-semibold text-text-primary">
-                                        Statistiques
-                                    </p>
-                                    <span className="text-xs text-text-muted">
-                                        {form.stats.length} élément(s)
-                                    </span>
-                                </div>
+                                <div className="mt-4 space-y-3 border-t border-gray-200 pt-3 dark:border-gray-800">
+                                    <div>
+                                        <p className="text-xs font-semibold text-text-primary">
+                                            Objectifs
+                                        </p>
+                                        <p className="mt-1 line-clamp-2 text-xs leading-5 text-text-secondary">
+                                            {form.objectives || "—"}
+                                        </p>
+                                    </div>
 
-                                <div className="grid grid-cols-2 gap-2">
-                                    {form.stats.map((stat, index) => {
-                                        const Icon =
-                                            STAT_ICON_COMPONENTS[stat.icon] ?? Code2;
-
-                                        return (
-                                            <div
-                                                key={`${index}-preview`}
-                                                className="min-w-0 rounded-xl border border-gray-200 bg-white/80 p-3 dark:border-gray-800 dark:bg-gray-950/50"
-                                            >
-                                                <Icon
-                                                    size={17}
-                                                    className="mb-2 text-primary"
-                                                />
-
-                                                <p className="wrap-break-word text-lg font-bold text-text-primary">
-                                                    {stat.value || "—"}
-                                                </p>
-
-                                                <p className="mt-1 line-clamp-2 text-xs leading-4 text-text-secondary">
-                                                    {stat.label || "Intitulé"}
-                                                </p>
-                                            </div>
-                                        );
-                                    })}
+                                    <div>
+                                        <p className="text-xs font-semibold text-text-primary">
+                                            Centres d&apos;intérêt
+                                        </p>
+                                        <div className="mt-1.5 flex flex-wrap gap-1">
+                                            {form.interests.slice(0, 4).map((interest, i) => (
+                                                <span
+                                                    key={i}
+                                                    className="inline-block max-w-full truncate rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-[11px] text-primary"
+                                                >
+                                                    {interest || "—"}
+                                                </span>
+                                            ))}
+                                            {form.interests.length > 4 && (
+                                                <span className="text-[11px] text-text-muted">
+                                                    +{form.interests.length - 4}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
+
+                            {form.stats.length > 0 && (
+                                <div className="space-y-3">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <p className="text-sm font-semibold text-text-primary">
+                                            Statistiques
+                                        </p>
+                                        <span className="text-xs text-text-muted">
+                                            {form.stats.length} élément(s)
+                                        </span>
+                                    </div>
+
+                                    <div className="grid grid-cols-2 gap-2">
+                                        {form.stats.map((stat, index) => {
+                                            const Icon =
+                                                STAT_ICON_COMPONENTS[stat.icon] ?? Code2;
+
+                                            return (
+                                                <div
+                                                    key={`${index}-preview`}
+                                                    className="min-w-0 rounded-xl border border-gray-200 bg-white/80 p-3 dark:border-gray-800 dark:bg-gray-950/50"
+                                                >
+                                                    <Icon
+                                                        size={17}
+                                                        className="mb-2 text-primary"
+                                                    />
+
+                                                    <p className="wrap-break-word text-lg font-bold text-text-primary">
+                                                        {stat.value || "—"}
+                                                    </p>
+
+                                                    <p className="mt-1 line-clamp-2 text-xs leading-4 text-text-secondary">
+                                                        {stat.label || "Intitulé"}
+                                                    </p>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            )}
                         </CardContent>
                     </Card>
 
@@ -1328,6 +1541,15 @@ export default function AboutForm({ id }: { id?: string }) {
                                 </span>
                                 <span className="font-semibold text-text-primary">
                                     {form.stats.length}
+                                </span>
+                            </div>
+
+                            <div className="flex items-center justify-between gap-3 text-sm">
+                                <span className="text-text-secondary">
+                                    Centres d&apos;intérêt
+                                </span>
+                                <span className="font-semibold text-text-primary">
+                                    {form.interests.length}
                                 </span>
                             </div>
 
