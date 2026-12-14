@@ -261,6 +261,8 @@ exports.Prisma.AboutScalarFieldEnum = {
   description: 'description',
   highlightTitle: 'highlightTitle',
   highlightDescription: 'highlightDescription',
+  objectives: 'objectives',
+  interests: 'interests',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

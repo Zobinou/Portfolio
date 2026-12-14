@@ -149,13 +149,15 @@ model ContactReply {
 }
 
 model About {
-  id                   String @id @default(cuid())
-  badge                String @default("About Me")
-  titlePrefix          String @db.Text
+  id                   String   @id @default(cuid())
+  badge                String   @default("About Me")
+  titlePrefix          String   @db.Text
   titleHighlight       String
-  description          String @db.Text
+  description          String   @db.Text
   highlightTitle       String
-  highlightDescription String @db.Text
+  highlightDescription String   @db.Text
+  objectives           String   @default("") @db.Text
+  interests            String[] @default([])
 
   stats AboutStat[]
 

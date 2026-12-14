@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "About" ADD COLUMN "objectives" TEXT NOT NULL DEFAULT '';
+ALTER TABLE "About" ADD COLUMN "interests" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];

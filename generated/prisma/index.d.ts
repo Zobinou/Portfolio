@@ -15325,6 +15325,7 @@ export namespace Prisma {
     description: string | null
     highlightTitle: string | null
     highlightDescription: string | null
+    objectives: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -15337,6 +15338,7 @@ export namespace Prisma {
     description: string | null
     highlightTitle: string | null
     highlightDescription: string | null
+    objectives: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -15349,6 +15351,8 @@ export namespace Prisma {
     description: number
     highlightTitle: number
     highlightDescription: number
+    objectives: number
+    interests: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -15363,6 +15367,7 @@ export namespace Prisma {
     description?: true
     highlightTitle?: true
     highlightDescription?: true
+    objectives?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -15375,6 +15380,7 @@ export namespace Prisma {
     description?: true
     highlightTitle?: true
     highlightDescription?: true
+    objectives?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -15387,6 +15393,8 @@ export namespace Prisma {
     description?: true
     highlightTitle?: true
     highlightDescription?: true
+    objectives?: true
+    interests?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -15472,6 +15480,8 @@ export namespace Prisma {
     description: string
     highlightTitle: string
     highlightDescription: string
+    objectives: string
+    interests: string[]
     createdAt: Date
     updatedAt: Date
     _count: AboutCountAggregateOutputType | null
@@ -15501,6 +15511,8 @@ export namespace Prisma {
     description?: boolean
     highlightTitle?: boolean
     highlightDescription?: boolean
+    objectives?: boolean
+    interests?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     stats?: boolean | About$statsArgs<ExtArgs>
@@ -15515,6 +15527,8 @@ export namespace Prisma {
     description?: boolean
     highlightTitle?: boolean
     highlightDescription?: boolean
+    objectives?: boolean
+    interests?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["about"]>
@@ -15527,6 +15541,8 @@ export namespace Prisma {
     description?: boolean
     highlightTitle?: boolean
     highlightDescription?: boolean
+    objectives?: boolean
+    interests?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["about"]>
@@ -15539,11 +15555,13 @@ export namespace Prisma {
     description?: boolean
     highlightTitle?: boolean
     highlightDescription?: boolean
+    objectives?: boolean
+    interests?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AboutOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "badge" | "titlePrefix" | "titleHighlight" | "description" | "highlightTitle" | "highlightDescription" | "createdAt" | "updatedAt", ExtArgs["result"]["about"]>
+  export type AboutOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "badge" | "titlePrefix" | "titleHighlight" | "description" | "highlightTitle" | "highlightDescription" | "objectives" | "interests" | "createdAt" | "updatedAt", ExtArgs["result"]["about"]>
   export type AboutInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     stats?: boolean | About$statsArgs<ExtArgs>
     _count?: boolean | AboutCountOutputTypeDefaultArgs<ExtArgs>
@@ -15564,6 +15582,8 @@ export namespace Prisma {
       description: string
       highlightTitle: string
       highlightDescription: string
+      objectives: string
+      interests: string[]
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["about"]>
@@ -15997,6 +16017,8 @@ export namespace Prisma {
     readonly description: FieldRef<"About", 'String'>
     readonly highlightTitle: FieldRef<"About", 'String'>
     readonly highlightDescription: FieldRef<"About", 'String'>
+    readonly objectives: FieldRef<"About", 'String'>
+    readonly interests: FieldRef<"About", 'String[]'>
     readonly createdAt: FieldRef<"About", 'DateTime'>
     readonly updatedAt: FieldRef<"About", 'DateTime'>
   }
@@ -17748,6 +17770,8 @@ export namespace Prisma {
     description: 'description',
     highlightTitle: 'highlightTitle',
     highlightDescription: 'highlightDescription',
+    objectives: 'objectives',
+    interests: 'interests',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -18783,6 +18807,8 @@ export namespace Prisma {
     description?: StringFilter<"About"> | string
     highlightTitle?: StringFilter<"About"> | string
     highlightDescription?: StringFilter<"About"> | string
+    objectives?: StringFilter<"About"> | string
+    interests?: StringNullableListFilter<"About">
     createdAt?: DateTimeFilter<"About"> | Date | string
     updatedAt?: DateTimeFilter<"About"> | Date | string
     stats?: AboutStatListRelationFilter
@@ -18796,6 +18822,8 @@ export namespace Prisma {
     description?: SortOrder
     highlightTitle?: SortOrder
     highlightDescription?: SortOrder
+    objectives?: SortOrder
+    interests?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     stats?: AboutStatOrderByRelationAggregateInput
@@ -18812,6 +18840,8 @@ export namespace Prisma {
     description?: StringFilter<"About"> | string
     highlightTitle?: StringFilter<"About"> | string
     highlightDescription?: StringFilter<"About"> | string
+    objectives?: StringFilter<"About"> | string
+    interests?: StringNullableListFilter<"About">
     createdAt?: DateTimeFilter<"About"> | Date | string
     updatedAt?: DateTimeFilter<"About"> | Date | string
     stats?: AboutStatListRelationFilter
@@ -18825,6 +18855,8 @@ export namespace Prisma {
     description?: SortOrder
     highlightTitle?: SortOrder
     highlightDescription?: SortOrder
+    objectives?: SortOrder
+    interests?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: AboutCountOrderByAggregateInput
@@ -18843,6 +18875,8 @@ export namespace Prisma {
     description?: StringWithAggregatesFilter<"About"> | string
     highlightTitle?: StringWithAggregatesFilter<"About"> | string
     highlightDescription?: StringWithAggregatesFilter<"About"> | string
+    objectives?: StringWithAggregatesFilter<"About"> | string
+    interests?: StringNullableListFilter<"About">
     createdAt?: DateTimeWithAggregatesFilter<"About"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"About"> | Date | string
   }
@@ -19862,6 +19896,8 @@ export namespace Prisma {
     description: string
     highlightTitle: string
     highlightDescription: string
+    objectives?: string
+    interests?: AboutCreateinterestsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     stats?: AboutStatCreateNestedManyWithoutAboutInput
@@ -19875,6 +19911,8 @@ export namespace Prisma {
     description: string
     highlightTitle: string
     highlightDescription: string
+    objectives?: string
+    interests?: AboutCreateinterestsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
     stats?: AboutStatUncheckedCreateNestedManyWithoutAboutInput
@@ -19888,6 +19926,8 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     highlightTitle?: StringFieldUpdateOperationsInput | string
     highlightDescription?: StringFieldUpdateOperationsInput | string
+    objectives?: StringFieldUpdateOperationsInput | string
+    interests?: AboutUpdateinterestsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     stats?: AboutStatUpdateManyWithoutAboutNestedInput
@@ -19901,6 +19941,8 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     highlightTitle?: StringFieldUpdateOperationsInput | string
     highlightDescription?: StringFieldUpdateOperationsInput | string
+    objectives?: StringFieldUpdateOperationsInput | string
+    interests?: AboutUpdateinterestsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     stats?: AboutStatUncheckedUpdateManyWithoutAboutNestedInput
@@ -19914,6 +19956,8 @@ export namespace Prisma {
     description: string
     highlightTitle: string
     highlightDescription: string
+    objectives?: string
+    interests?: AboutCreateinterestsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -19926,6 +19970,8 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     highlightTitle?: StringFieldUpdateOperationsInput | string
     highlightDescription?: StringFieldUpdateOperationsInput | string
+    objectives?: StringFieldUpdateOperationsInput | string
+    interests?: AboutUpdateinterestsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -19938,6 +19984,8 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     highlightTitle?: StringFieldUpdateOperationsInput | string
     highlightDescription?: StringFieldUpdateOperationsInput | string
+    objectives?: StringFieldUpdateOperationsInput | string
+    interests?: AboutUpdateinterestsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -20770,6 +20818,8 @@ export namespace Prisma {
     description?: SortOrder
     highlightTitle?: SortOrder
     highlightDescription?: SortOrder
+    objectives?: SortOrder
+    interests?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -20782,6 +20832,7 @@ export namespace Prisma {
     description?: SortOrder
     highlightTitle?: SortOrder
     highlightDescription?: SortOrder
+    objectives?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -20794,6 +20845,7 @@ export namespace Prisma {
     description?: SortOrder
     highlightTitle?: SortOrder
     highlightDescription?: SortOrder
+    objectives?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -21075,6 +21127,10 @@ export namespace Prisma {
     update?: XOR<XOR<ContactMessageUpdateToOneWithWhereWithoutRepliesInput, ContactMessageUpdateWithoutRepliesInput>, ContactMessageUncheckedUpdateWithoutRepliesInput>
   }
 
+  export type AboutCreateinterestsInput = {
+    set: string[]
+  }
+
   export type AboutStatCreateNestedManyWithoutAboutInput = {
     create?: XOR<AboutStatCreateWithoutAboutInput, AboutStatUncheckedCreateWithoutAboutInput> | AboutStatCreateWithoutAboutInput[] | AboutStatUncheckedCreateWithoutAboutInput[]
     connectOrCreate?: AboutStatCreateOrConnectWithoutAboutInput | AboutStatCreateOrConnectWithoutAboutInput[]
@@ -21087,6 +21143,11 @@ export namespace Prisma {
     connectOrCreate?: AboutStatCreateOrConnectWithoutAboutInput | AboutStatCreateOrConnectWithoutAboutInput[]
     createMany?: AboutStatCreateManyAboutInputEnvelope
     connect?: AboutStatWhereUniqueInput | AboutStatWhereUniqueInput[]
+  }
+
+  export type AboutUpdateinterestsInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type AboutStatUpdateManyWithoutAboutNestedInput = {
@@ -21847,6 +21908,8 @@ export namespace Prisma {
     description: string
     highlightTitle: string
     highlightDescription: string
+    objectives?: string
+    interests?: AboutCreateinterestsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21859,6 +21922,8 @@ export namespace Prisma {
     description: string
     highlightTitle: string
     highlightDescription: string
+    objectives?: string
+    interests?: AboutCreateinterestsInput | string[]
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -21887,6 +21952,8 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     highlightTitle?: StringFieldUpdateOperationsInput | string
     highlightDescription?: StringFieldUpdateOperationsInput | string
+    objectives?: StringFieldUpdateOperationsInput | string
+    interests?: AboutUpdateinterestsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -21899,6 +21966,8 @@ export namespace Prisma {
     description?: StringFieldUpdateOperationsInput | string
     highlightTitle?: StringFieldUpdateOperationsInput | string
     highlightDescription?: StringFieldUpdateOperationsInput | string
+    objectives?: StringFieldUpdateOperationsInput | string
+    interests?: AboutUpdateinterestsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

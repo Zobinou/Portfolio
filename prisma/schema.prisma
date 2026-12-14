@@ -156,6 +156,8 @@ model About {
   description          String @db.Text
   highlightTitle       String
   highlightDescription String @db.Text
+  objectives           String @db.Text @default("")
+  interests            String[]      @default([])
 
   stats AboutStat[]
 
