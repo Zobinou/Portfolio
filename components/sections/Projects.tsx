@@ -5,11 +5,11 @@ import Image from "next/image";
 import {
     ArrowRight,
     ArrowUpRight,
-    Code2,
     FolderOpen,
     Sparkles,
     Monitor,
 } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
 import { api } from "@/lib/api";
 
@@ -17,6 +17,8 @@ interface ProjectCard {
     id: string;
     titre: string;
     description: string;
+    lien?: string | null;
+    lienCodeSource?: string | null;
     drivePhotos?: string[] | null;
     typeProjet?: string | null;
     typeApplication?: string | null;
@@ -41,6 +43,8 @@ const applicationTypeLabels: Record<string, string> = {
     API: "API / Backend",
     LIBRARY: "Bibliothèque",
     GAME: "Jeu",
+    ERP: "ERP",
+    DATA: "Data",
     OTHER: "Autre",
 };
 
@@ -81,9 +85,6 @@ function getDriveThumbnail(url: string): string | null {
     }
 }
 
-/**
- * Récupère la première image valide du projet.
- */
 function getProjectImage(project: ProjectCard): string {
     for (const photo of project.drivePhotos ?? []) {
         const thumbnail = getDriveThumbnail(photo);
@@ -96,9 +97,6 @@ function getProjectImage(project: ProjectCard): string {
     return fallbackImage;
 }
 
-/**
- * Chargement et normalisation des projets depuis l'API.
- */
 async function getProjects(): Promise<ProjectCard[]> {
     const response = await api.projects();
 
@@ -149,7 +147,6 @@ async function getProjects(): Promise<ProjectCard[]> {
                 : true,
     })) as ProjectCard[];
 
-    // Supprimer les projets non publiés et les identifiants invalides.
     const uniqueProjects = new Map<string, ProjectCard>();
 
     projects.forEach((project) => {
@@ -171,9 +168,6 @@ async function getProjects(): Promise<ProjectCard[]> {
     return Array.from(uniqueProjects.values());
 }
 
-/**
- * Contenu principal de la page des projets.
- */
 async function ProjectsContent() {
     let projects: ProjectCard[] = [];
     let hasError = false;
@@ -249,16 +243,19 @@ async function ProjectsContent() {
                     {projects.map((project, index) => {
                         const technologies = project.technologies ?? [];
                         const image = getProjectImage(project);
+                        const detailUrl = `/projects/${encodeURIComponent(project.id)}`;
 
                         return (
-                            <Link
+                            <article
                                 key={project.id}
-                                href={`/projects/${encodeURIComponent(project.id)}`}
-                                aria-label={`Découvrir le projet ${project.titre}`}
-                                className="group block h-full rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+                                className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-bg-card shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/10"
                             >
-                                <article className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-bg-card shadow-sm transition-all duration-500 group-hover:-translate-y-2 group-hover:border-primary/40 group-hover:shadow-2xl group-hover:shadow-primary/10">
-                                    {/* Image du projet */}
+                                {/* Image → lien vers la page détail */}
+                                <Link
+                                    href={detailUrl}
+                                    aria-label={`Voir le détail du projet ${project.titre}`}
+                                    className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+                                >
                                     <div className="relative aspect-16/11 overflow-hidden bg-bg-secondary">
                                         <Image
                                             src={image}
@@ -291,62 +288,96 @@ async function ProjectsContent() {
                                             <ArrowUpRight className="h-5 w-5" />
                                         </div>
                                     </div>
+                                </Link>
 
-                                    {/* Informations du projet */}
-                                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                                {/* Informations du projet */}
+                                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                                    <Link
+                                        href={detailUrl}
+                                        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+                                    >
                                         <h2 className="font-display text-lg font-bold leading-snug text-text-primary transition-colors duration-300 group-hover:text-primary sm:text-xl">
                                             {project.titre}
                                         </h2>
+                                    </Link>
 
-                                        <p className="mt-3 line-clamp-3 text-sm leading-7 text-text-secondary">
-                                            {project.description}
-                                        </p>
+                                    <p className="mt-3 line-clamp-3 text-sm leading-7 text-text-secondary">
+                                        {project.description}
+                                    </p>
 
-                                        {(project.typeProjet || project.typeApplication) && (
-                                            <div className="mt-4 flex flex-wrap gap-2">
-                                                {project.typeProjet && (
-                                                    <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-[10px] font-semibold text-primary">
-                                                        {projectTypeLabels[project.typeProjet] ??
-                                                            project.typeProjet}
-                                                    </span>
-                                                )}
+                                    {(project.typeProjet || project.typeApplication) && (
+                                        <div className="mt-4 flex flex-wrap gap-2">
+                                            {project.typeProjet && (
+                                                <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-[10px] font-semibold text-primary">
+                                                    {projectTypeLabels[project.typeProjet] ??
+                                                        project.typeProjet}
+                                                </span>
+                                            )}
 
-                                                {project.typeApplication && (
-                                                    <span className="inline-flex items-center gap-1 rounded-full border border-accent-blue/20 bg-accent-blue/10 px-3 py-1.5 text-[10px] font-semibold text-accent-blue">
-                                                        <Monitor size={11} />
-                                                        {applicationTypeLabels[project.typeApplication] ??
-                                                            project.typeApplication}
-                                                    </span>
-                                                )}
-                                            </div>
-                                        )}
+                                            {project.typeApplication && (
+                                                <span className="inline-flex items-center gap-1 rounded-full border border-accent-blue/20 bg-accent-blue/10 px-3 py-1.5 text-[10px] font-semibold text-accent-blue">
+                                                    <Monitor size={11} />
+                                                    {applicationTypeLabels[project.typeApplication] ??
+                                                        project.typeApplication}
+                                                </span>
+                                            )}
+                                        </div>
+                                    )}
 
-                                        {technologies.length > 0 && (
-                                            <div className="mt-5 flex flex-wrap gap-2">
-                                                {technologies.map((technology, techIndex) => (
-                                                    <span
-                                                        key={`${project.id}-technology-${techIndex}`}
-                                                        className="rounded-lg border border-border/70 bg-bg-secondary/70 px-2.5 py-1.5 text-[10px] font-semibold text-text-secondary transition-colors duration-300 group-hover:border-primary/20 sm:text-xs"
-                                                    >
-                                                        {technology}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )}
+                                    {technologies.length > 0 && (
+                                        <div className="mt-5 flex flex-wrap gap-2">
+                                            {technologies.map((technology, techIndex) => (
+                                                <span
+                                                    key={`${project.id}-technology-${techIndex}`}
+                                                    className="rounded-lg border border-border/70 bg-bg-secondary/70 px-2.5 py-1.5 text-[10px] font-semibold text-text-secondary transition-colors duration-300 group-hover:border-primary/20 sm:text-xs"
+                                                >
+                                                    {technology}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
 
-                                        <div className="mt-auto flex items-center justify-between border-t border-border/60 pt-5">
-                                            <span className="inline-flex items-center gap-2 text-sm font-bold text-primary transition-all duration-300 group-hover:gap-3">
+                                    {/* Actions : Démo + Code source */}
+                                    <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/60 pt-5">
+                                        {project.lien ? (
+                                            <a
+                                                href={project.lien}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`Ouvrir la démo en ligne du projet ${project.titre}`}
+                                                className="inline-flex items-center gap-2 text-sm font-bold text-primary transition-all duration-300 hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 rounded"
+                                            >
                                                 Découvrir le projet
                                                 <ArrowRight className="h-4 w-4" />
-                                            </span>
+                                            </a>
+                                        ) : (
+                                            <Link
+                                                href={detailUrl}
+                                                aria-label={`Découvrir le projet ${project.titre}`}
+                                                className="inline-flex items-center gap-2 text-sm font-bold text-primary transition-all duration-300 hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 rounded"
+                                            >
+                                                Découvrir le projet
+                                                <ArrowRight className="h-4 w-4" />
+                                            </Link>
+                                        )}
 
-                                            <Code2 className="h-4 w-4 text-text-secondary/40 transition-colors group-hover:text-primary" />
-                                        </div>
+                                        {project.lienCodeSource && (
+                                            <a
+                                                href={project.lienCodeSource}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                aria-label={`Voir le code source du projet ${project.titre}`}
+                                                title="Code source"
+                                                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/70 text-text-secondary transition-all duration-300 hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4"
+                                            >
+                                                <FaGithub className="h-5 w-5" />
+                                            </a>
+                                        )}
                                     </div>
+                                </div>
 
-                                    <div className="absolute bottom-0 left-0 h-1 w-0 bg-linear-to-r from-primary to-accent-blue transition-all duration-500 group-hover:w-full" />
-                                </article>
-                            </Link>
+                                <div className="absolute bottom-0 left-0 h-1 w-0 bg-linear-to-r from-primary to-accent-blue transition-all duration-500 group-hover:w-full" />
+                            </article>
                         );
                     })}
                 </div>
@@ -370,9 +401,6 @@ async function ProjectsContent() {
     );
 }
 
-/**
- * Squelette pendant le chargement des données.
- */
 function ProjectsLoading() {
     return (
         <div className="mt-16 animate-pulse">

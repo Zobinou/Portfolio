@@ -8,18 +8,26 @@ async function fetcher<T>(path: string, revalidate = 60): Promise<T> {
 
 export interface ApiProject {
     id: string
-    slug: string
-    numero: string
     titre: string
     description: string
-    descriptionLongue: string
-    image: string
-    lien: string
+    lien: string | null
+    lienCodeSource: string | null
+    typeProjet: string
+    typeApplication: string
     technologies: string[]
     drivePhotos: string[]
     featured: boolean
+    published: boolean
+    likes: number
     order: number
+    createdAt: string
+    updatedAt: string
+    slug?: string
+    numero?: string
+    descriptionLongue?: string
+    image?: string
 }
+
 export interface ApiSkill { id: string; name: string; percent: number; icon: string; order: number }
 export interface ApiQuality { id: string; label: string; order: number }
 export interface ApiEducation {
